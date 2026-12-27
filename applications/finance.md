@@ -19,7 +19,7 @@ Papers where LLM+evolution methods designed, optimized, or repaired financial st
 
 **Significance:** Reframes quantitative strategy optimization from costly manual trial-and-error into an automated, verifiable iterative loop. The verifier-guided selection stage is the key defense against the failure modes (hallucinated edits, drift, backtest overfitting) that make naive LLM rewriting unreliable in finance.
 
-**Paper:** Mao, Li, Li, Duan, Yuan, Liu, Luo, Tang, Chu, Tang, "EVOQUANT: Self-Evolving Verifier-Guided Strategy Optimization for Robust Quantitative Trading," arXiv:[2607.12455](https://arxiv.org/abs/2607.12455), 2026.
+**Paper:** Mao, Li, Li, Duan, Yuan, Liu, Luo, Tang, Chu, Tang, "EVOQUANT: Self-Evolving Verifier-Guided Strategy Optimization for Robust Quantitative Trading," arXiv:[2607.12455](https://arxiv.org/abs/2607.12455), FinNLP Workshop at EMNLP 2026.
 
 **Method:** LLM code/strategy evolution + multi-stage verification + experience distillation. Related in spirit to verifier-guided evolutionary coding agents such as [OpenEvolve](../projects/openevolve.md) and to reflective/experience-accumulating designs like [ReEvo](../projects/reevo.md).
 
@@ -61,6 +61,25 @@ Papers where LLM+evolution methods designed, optimized, or repaired financial st
 
 ---
 
+## Critical Finding: Literature Grounding vs Evolution in Alpha Research
+
+**Problem:** Measure which parts of an LLM alpha-factor system contribute to its performance.
+
+| Observation (nine configurations, five-year walk-forward test) | Result |
+|---|---|
+| Strong model prompted on its own | No better than chance after correcting for the number of candidates tried |
+| Ideas grounded in a knowledge graph of 1,723 papers | Matches the full system at about one eighth of its cost |
+| Evolutionary loop | Not the component that carries the performance |
+| Adversarial review stage | No added value |
+
+The grounded result held across seeds and in a second market.
+
+**Paper:** Würker, "Grounding Beats Evolution: An Ablation Study of Literature-Grounded LLM Agents for Alpha Factor Research," arXiv:[2612.25399](https://arxiv.org/abs/2612.25399), 2026. Repository: [lucawuerker/alpha-factor-agents](https://github.com/lucawuerker/alpha-factor-agents).
+
+**See also:** [Does the Evolutionary Loop Earn Its Cost?](../comparisons/does-evolution-help.md)
+
+---
+
 ## Summary
 
 | Problem | Method | Key Achievement |
@@ -68,3 +87,4 @@ Papers where LLM+evolution methods designed, optimized, or repaired financial st
 | Quant trading (A-share + Crypto) | EVOQUANT | Avg Sharpe -0.298 → 0.538; verifier guards against drift/overfitting |
 | Algorithmic trading programs | AlgoEvolve | Emergent regime-adaptive strategies; prompt-evolving meta-loop |
 | Bitcoin trading systems | MadEvolve | Improves feature/signal/execution pipelines; audits p-hacking |
+| Alpha factors (ablation) | Literature-grounded agents | Grounding matters more than the evolutionary loop, at about 1/8 of the cost |

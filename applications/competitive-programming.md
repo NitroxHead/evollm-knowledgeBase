@@ -53,6 +53,19 @@ ShinkaEvolve optimized the Rust code of their SAT encoding, enabling solutions t
 
 ---
 
+## AtCoder Heuristic Contests with Agent-Led Search (2026)
+
+Two systems that give the agent control over the search report results on past AtCoder heuristic contests. They use different models and scoring setups, so the tables cannot be compared with each other.
+
+| System | Setup | Result |
+|---|---|---|
+| [AgentDiscover](../projects/agentdiscover.md) | Claude Opus 5, equal spend per contest; official system tests for five of the seven | Would have placed 1st among the original contestants in seven contests |
+| [Organon](../projects/organon.md) | DeepSeek-V4.1-Flash (Organon also used V4-Pro for a few candidates), 100 candidates, ALE-Bench Lite private score | Mean 2478.6 vs 2056.3 for EvoX and 2007.7 for ShinkaEvolve |
+
+**Counterpoint:** With Claude Sonnet 4.6 and a budget of 600k tokens, simple refinement with restarts scored above the authors' ports of ShinkaEvolve and OpenEvolve on 40 ALE-Bench problems (arXiv:[2611.40326](https://arxiv.org/abs/2611.40326)).
+
+---
+
 ## AIME Math Reasoning
 
 **Problem:** AIME (American Invitational Mathematics Examination) 2024 problems.
@@ -109,7 +122,7 @@ ShinkaEvolve optimized the Rust code of their SAT encoding, enabling solutions t
 
 **Result:** CodeEvolve surpassed AlphaEvolve on **5 of 6 benchmarks** using open-weight models at a fraction of the compute cost.
 
-**Paper:** Assumpcao et al., "CodeEvolve: an open source evolutionary coding agent," arXiv:2510.14150, 2025.
+**Paper:** Assumpcao et al., "CodeEvolve: an open source evolutionary coding agent," arXiv:2510.14150, Findings of EMNLP 2026.
 
 ---
 
@@ -128,7 +141,7 @@ ShinkaEvolve optimized the Rust code of their SAT encoding, enabling solutions t
 FAMOU adds evaluator co-evolution, hierarchical deep evaluation, and weakness pressure to the OpenEvolve/ShinkaEvolve code-evolution paradigm, outperforming both as baselines.
 
 **Method:** [FAMOU](../projects/famou.md)
-**Paper:** Li et al., "Beyond Static Evaluation: Co-Evolutionary Mechanisms for LLM-Driven Strategy Evolution in Adversarial Games," arXiv:[2606.10389](https://arxiv.org/abs/2606.10389), 2026.
+**Paper:** Li et al., "Beyond Static Evaluation: Co-Evolutionary Mechanisms for LLM-Driven Strategy Evolution in Adversarial Games," arXiv:[2606.10389](https://arxiv.org/abs/2606.10389), AAAI 2027.
 
 ---
 
@@ -144,3 +157,4 @@ FAMOU adds evaluator co-evolution, hierarchical deep evaluation, and weakness pr
 | SWE-bench | Darwin Godel Machine | 20% → 50% success rate |
 | Polyglot | Darwin Godel Machine | 14.2% → 30.7% |
 | AlphaEvolve benchmarks | CodeEvolve | Beat AlphaEvolve on 5/6 tasks |
+| AtCoder heuristic contests | AgentDiscover | Would have placed 1st in seven past contests |

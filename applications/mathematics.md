@@ -33,6 +33,21 @@ Papers where LLM+evolution methods produced new mathematical discoveries or impr
 
 ---
 
+## Matrix Multiplication Exponent (Upper Bound on Omega)
+
+**Problem:** Bound the exponent omega, the asymptotic cost of multiplying two n x n matrices. This is a separate question from the 4x4 result above.
+
+| Date | Method | Upper Bound | Reference |
+|---|---|---|---|
+| 2025 | Alman et al. (combination loss analysis) | 2.371339 | cited in arXiv:[2608.16884](https://arxiv.org/abs/2608.16884) |
+| Aug 2026 | Reformulated optimization + AlphaEvolve | **2.371177** | arXiv:[2608.16884](https://arxiv.org/abs/2608.16884) |
+
+**Role of AlphaEvolve:** A new gradient-based optimizer designed by the authors gave about 0.97e-4 of the 1.62e-4 improvement. AlphaEvolve then modified that optimization program and contributed the rest. The final bound was verified rigorously.
+
+**Paper:** Dupont, Eisenberger, Kozlovskii, Mehrabian, Ruiz, See, Zhou, Alman, Vassilevska Williams, Balog, "Improving the matrix multiplication exponent with modern optimization and AlphaEvolve," arXiv:[2608.16884](https://arxiv.org/abs/2608.16884), 2026.
+
+---
+
 ## Kissing Number (Dimension 11)
 
 **Problem:** Maximum number of non-overlapping unit spheres that can simultaneously touch a central unit sphere in d dimensions.
@@ -40,6 +55,8 @@ Papers where LLM+evolution methods produced new mathematical discoveries or impr
 | Dimension | Previous Lower Bound | New Lower Bound | Method | Reference |
 |---|---|---|---|---|
 | d=11 | 592 | **593** | AlphaEvolve | arXiv:2506.13131 |
+
+**Later result:** The Station, a multi-agent research environment without an evolutionary loop, constructed exact **604**-point configurations in 2026 (Chung, Du, Wesley, "Autonomous Mathematical Discovery in an Open-World Multi-Agent Environment," arXiv:[2608.23691](https://arxiv.org/abs/2608.23691)). It improved on AlphaEvolve's results for several other problems and fell short on both autocorrelation problems.
 
 **Significance:** Problem dating back 300+ years. Finding even a single additional sphere is extremely difficult.
 
@@ -57,9 +74,13 @@ Progressive improvement timeline:
 | May 2025 | AlphaEvolve | 2.63586275 | Thousands+ | arXiv:2506.13131 |
 | Jun 2025 | EoH | **2.63594** | Hundreds | github.com/FeiLiu36/EoH |
 | Sep 2025 | ShinkaEvolve | **2.63597771** | ~150 | arXiv:2509.19349 |
-| Nov 2025 | ThetaEvolve | **2.63598570** | Low | arXiv:2511.23473 |
+| Nov 2025 | ThetaEvolve | 2.63598308 | Low | arXiv:2511.23473 |
+| Sep 2026 | Hill Sampling (greedy, no archive) | **2.635983085** | 14 rounds of 512 samples | arXiv:[2609.25510](https://arxiv.org/abs/2609.25510) |
+| Nov 2026 | [SwarmEvolve](../projects/swarmevolve.md) (Qwen3 8B) | 2.635983 | 60 minutes on one GPU | arXiv:[2611.08483](https://arxiv.org/abs/2611.08483) |
 
 **Key insight:** ShinkaEvolve surpassed AlphaEvolve with orders of magnitude fewer evaluations, demonstrating sample efficiency.
+
+**Note on comparability:** Scores that differ only from the sixth decimal place depend on the constraint tolerance of the evaluator. ThetaEvolve also reports 2.6359857 under a 1e-6 tolerance. Most recent methods reach about 2.63598, so this task no longer separates them. See [Does the Evolutionary Loop Earn Its Cost?](../comparisons/does-evolution-help.md).
 
 ---
 
@@ -71,7 +92,11 @@ Progressive improvement timeline:
 |---|---|---|---|
 | 2016 | Best human | ~0.380927 | -- |
 | May 2025 | AlphaEvolve | ~0.380924 | arXiv:2506.13131 |
-| Jan 2026 | TTT-Discover | **0.380876** | arXiv:2601.16175 |
+| Jan 2026 | TTT-Discover | 0.380876 | arXiv:2601.16175 |
+| Sep 2026 | Hill Sampling | 0.380885 | arXiv:[2609.25510](https://arxiv.org/abs/2609.25510) |
+| Nov 2026 | EinsteinArena leaderboard | **0.3808563** | cited in arXiv:[2611.08483](https://arxiv.org/abs/2611.08483) |
+
+**Lower bound:** The Station raised it from 0.37912 to **0.380552** (arXiv:[2608.23691](https://arxiv.org/abs/2608.23691)), which leaves a much smaller gap to the upper bound.
 
 ---
 
@@ -85,7 +110,8 @@ Progressive improvement timeline:
 |---|---|---|
 | Best human | 1.50973 | -- |
 | AlphaEvolve | <= 1.5032 | arXiv:2506.13131 |
-| TTT-Discover | **1.50287** | arXiv:2601.16175 |
+| TTT-Discover | 1.50287 | arXiv:2601.16175 |
+| AgentDiscover | **1.50274** | arXiv:[2610.05334](https://arxiv.org/abs/2610.05334) |
 
 ### Second Autocorrelation (C2 lower bound)
 
@@ -93,7 +119,13 @@ Progressive improvement timeline:
 |---|---|---|
 | Best human | 0.8892 | -- |
 | AlphaEvolve v1 | >= 0.8962 | arXiv:2506.13131 |
-| CodeEvolve | **0.93768** | arXiv:2510.14150 |
+| SwarmEvolve (Qwen3 14B, 60 minutes on one GPU) | 0.931424 | arXiv:[2611.08483](https://arxiv.org/abs/2611.08483) |
+| CodeEvolve | 0.93768 | arXiv:2510.14150 |
+| TTT-Discover | 0.9591 | arXiv:2601.16175 |
+| AlphaEvolve (second study) | 0.961021 | arXiv:2511.02864 |
+| SimpleTES | 0.962694 | cited in arXiv:[2608.23691](https://arxiv.org/abs/2608.23691) |
+| AgentDiscover | 0.96275 | arXiv:[2610.05334](https://arxiv.org/abs/2610.05334) |
+| EinsteinArena leaderboard (November 2026) | **0.963588** | cited in arXiv:[2611.08483](https://arxiv.org/abs/2611.08483) |
 
 ---
 
@@ -134,6 +166,8 @@ AlphaEvolve discovered a construction based on removing 8 low-degree algebraic s
 | Larger side length | **3.931** (~0.3% edge, ~0.6% area reduction) | AlphaEvolve |
 
 **Insight:** Tilting inner hexagons at varying angles (not uniform alignment) yields denser packings.
+
+**Later result:** Erich's Packing Center lists a verified side length of 3.924501 as of November 2026 (cited in arXiv:[2611.08483](https://arxiv.org/abs/2611.08483)).
 
 ---
 
@@ -260,6 +294,52 @@ Demonstrated that FunSearch generalizes across combinatorial and number-theoreti
 
 ---
 
+## Rectilinear Crossing Number (Convex 4-gons)
+
+**Problem:** Place n points in general position in the plane so that they determine as few convex 4-gons as possible. This is equivalent to the rectilinear crossing number of the complete graph K_n, a problem of Erdos and Guy.
+
+| Scope | Result | Method |
+|---|---|---|
+| 72 undetermined values with n <= 100 | Improved upper bounds for **55**, rediscovered the best known for 11 | AlphaEvolve, OpenEvolve |
+
+**Significance:** To the authors' knowledge, these are the first improvements to these bounds in over a decade. OpenEvolve was used first with handcrafted prompts and improved two values; AlphaEvolve then covered the full range. The same paper improves the asymptotic lower bounds for convex 5-gons and 6-gons, using flag algebras and no LLM search.
+
+**Paper:** Choi, Lidický, Kim, Joo, "New Computational Bounds for Convex k-gons: AI-Assisted Search and Flag Algebras," arXiv:[2612.20719](https://arxiv.org/abs/2612.20719), 2026.
+
+---
+
+## Binary Linear Codes (LinCodeEvolve)
+
+**Problem:** Improve the best known minimum distances of binary linear codes with length up to 200.
+
+| Result | Detail |
+|---|---|
+| New record codes | **7**: [172,21,66], [173,20,68], [176,21,68], [181,21,70], [184,21,72], [189,22,72], [200,21,77] |
+| Table entries improved after standard modifications | **22** |
+| Verification | Exhaustive enumeration for every code |
+
+**Approach:** Evolves code-construction programs against an exact minimum-distance evaluator, building on EvoTune and the [ShinkaEvolve](../projects/shinkaevolve.md) codebase. When progress stalls, new strategies are introduced, partly under expert supervision. Six of the seven codes have short quasi-cyclic descriptions.
+
+**Paper:** Seddas, Shashkov, Viazovska, Abbe, "Evolving Towards Better Codes: LLM-Guided Search for High-Distance Binary Linear Codes," arXiv:[2609.37056](https://arxiv.org/abs/2609.37056), 2026.
+
+---
+
+## Weak Schur Partitions (Limits of a Greedy FunSearch Setup)
+
+**Problem:** Partition {1,...,N} into k classes so that no class contains distinct a and b together with a+b.
+
+| Method | Five-class lower bound |
+|---|---|
+| Best published | 196 |
+| FunSearch (evolved priority function, greedy solver) | 195 |
+| Structured SAT search | **207** |
+
+**Takeaway:** FunSearch matched the known exact values for two, three, and four classes but fell short at five. The authors attribute this to the greedy solver, which makes local decisions it cannot undo. The SAT search was guided by a 207-element construction communicated by Fred Rowley.
+
+**Paper:** Vicenzi, Christofferson, Hartman, Feng, Khan, Elshinawy, Ramos, "FunSearch and Structured SAT Search for Weak Schur Partitions," arXiv:[2611.22032](https://arxiv.org/abs/2611.22032), 2026.
+
+---
+
 ## Random Offerer Mechanism (Bilateral Trade, Game Theory)
 
 **Problem:** Determine the worst-case ratio of first-best gains-from-trade to those of the Random-Offerer mechanism in bilateral trade.
@@ -311,8 +391,10 @@ AlphaEvolve was tested on 67 open problems spanning analysis, combinatorics, geo
 |---|---|---|
 | Combinatorics | Cap sets, Erdos overlap, kissing number, Ramsey, Zarankiewicz | FunSearch, AlphaEvolve, OpenEvolve |
 | Geometry/Packing | Circle, hexagon, cube, sofa | AlphaEvolve, ShinkaEvolve, EoH |
-| Algebra | Matrix multiplication, Kakeya/Nikodym sets | AlphaEvolve |
-| Analysis | Autocorrelation inequalities | AlphaEvolve, CodeEvolve, TTT-Discover |
+| Algebra | Matrix multiplication (4x4 and exponent), Kakeya/Nikodym sets | AlphaEvolve |
+| Discrete geometry | Rectilinear crossing numbers (55 improved bounds) | AlphaEvolve, OpenEvolve |
+| Coding theory | 7 record binary linear codes | LinCodeEvolve |
+| Analysis | Autocorrelation inequalities | AlphaEvolve, CodeEvolve, TTT-Discover, AgentDiscover |
 | Graph Theory | Shannon capacity, corners, bipartite extremal | FunSearch, OpenEvolve |
 | Game Theory / Econ | Bilateral trade lower bound | AlphaEvolve |
 | Algebraic Geometry | R-equivalence on cubic surfaces | AlphaEvolve + Gemini Deep Think |

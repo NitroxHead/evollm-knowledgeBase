@@ -85,7 +85,7 @@ AlphaEvolve discovered a complex 19-variable gadget that established the new bou
 | CSRO with AlphaEvolve as the oracle | Competitive with neural-net baselines |
 | Output | Human-readable, interpretable code policies |
 
-**Paper:** Hennes, Li, Schultz, Lanctot, "Code-Space Response Oracles: Generating Interpretable Multi-Agent Policies with Large Language Models," arXiv:[2603.10098](https://arxiv.org/abs/2603.10098), 2026.
+**Paper:** Hennes, Li, Schultz, Lanctot, "Code-Space Response Oracles: Generating Interpretable Multi-Agent Policies with Large Language Models," arXiv:[2603.10098](https://arxiv.org/abs/2603.10098), AAMAS 2026 (extended abstract).
 
 ---
 
@@ -174,7 +174,7 @@ AlphaEvolve modified compiler-generated IR code to achieve these speedups.
 | Pareto frontier | Full evolved suite spans the informedness-speed tradeoff |
 | Notable finding | Seeding from the *trivial blind* heuristic outperforms seeding from the strong FF heuristic; LLM reasoning effort affects compile rate more than quality of compiling candidates |
 
-**Paper:** Gestrin, Seipp, "LLM-Evolved Domain-Independent Heuristics for Symbolic AI Planning," arXiv:[2605.29649](https://arxiv.org/abs/2605.29649), 2026.
+**Paper:** Gestrin, Seipp, "LLM-Evolved Domain-Independent Heuristics for Symbolic AI Planning," arXiv:[2605.29649](https://arxiv.org/abs/2605.29649), LM4Plan Workshop at ICAPS 2026.
 
 ---
 

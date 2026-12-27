@@ -77,7 +77,7 @@ Papers where LLM+evolution methods discovered neural architectures or ML algorit
 
 **Method:** CMA-ES optimizing merge weights and layer connections.
 
-**Paper:** Akiba, Shing, Tang, Sun, Ha, "Evolutionary Optimization of Model Merging Recipes," arXiv:2403.13187, Nature Machine Intelligence, 2024.
+**Paper:** Akiba, Shing, Tang, Sun, Ha, "Evolutionary Optimization of Model Merging Recipes," arXiv:2403.13187, Nature Machine Intelligence, 2025.
 
 ---
 
@@ -127,9 +127,29 @@ Compared against MOEA/D, SMS-EMOA, CMA-ES, and gradient baselines (DPO/IPO/KTO/O
 | Darwin-27B-Opus on GPQA Diamond | **86.9%**, ranking #6 of 1,252 models -- beating its fully trained foundation model with no gradient training |
 | Scales 4B–35B | Consistently improve over parents; support recursive multi-generation evolution |
 
-**Paper:** Kim, Hong, Kim, Choi, Jang, Shin, Kim, "Darwin Family: MRI-Trust-Weighted Evolutionary Merging for Training-Free Scaling of Language-Model Reasoning," arXiv:[2605.14386](https://arxiv.org/abs/2605.14386), 2026.
+**Paper:** Kim, Hong, Kim, Choi, Jang, Shin, Kim, "Darwin Family: MRI-Trust-Weighted Evolutionary Merging for Training-Free Scaling of Language-Model Reasoning," arXiv:[2605.14386](https://arxiv.org/abs/2605.14386), 2026 (withdrawn).
+
+**Status:** arXiv withdrew this submission, stating that it does not meet its research content quality standards. Treat the results above as unverified.
 
 **See also:** [Evo Model Merge](../projects/evo-model-merge.md) (Sakana AI) -- the foundational CMA-ES model-merging work that Darwin Family extends with diagnostic guidance and cross-architecture breeding.
+
+---
+
+## Architecture Discovery Without a Search Space (EvoTreeNAD)
+
+**Problem:** Discover trainable architectures without a seed design or a predefined search space.
+
+**Approach:** A genealogy tree grows from an empty root, and each node is a complete architecture. High-percentile scores over a node and its descendants decide which lineage to extend. One agent proposes a variant and another implements it.
+
+| Benchmark | Result |
+|---|---|
+| CIFAR-10 test error | **2.05% +/- 0.06** |
+| CIFAR-100 test error | **15.09% +/- 0.22** |
+| MedMNIST-v2 | Better than the strongest listed baseline on all six tasks |
+
+A controlled CIFAR-10 study also shows gains over direct generation and greedy best-of-N continuation.
+
+**Paper:** Yu, Jiu, Lan, Jiang, "EvoTreeNAD: Genealogy-Guided Evolution for LLM-Driven Neural Architecture Discovery," arXiv:[2609.29016](https://arxiv.org/abs/2609.29016), 2026.
 
 ---
 
@@ -144,4 +164,5 @@ Compared against MOEA/D, SMS-EMOA, CMA-ES, and gradient baselines (DPO/IPO/KTO/O
 | Diverse LLM alignment | EvoPref | +18% preference coverage, −47% collapse vs ORPO |
 | Learning to evolve (mid-training) | Evolution Fine-Tuning | +10.22% cross-task; internalizes search into weights |
 | Model merging recipes | Evo Model Merge | SOTA Japanese Math LLM |
-| Training-free model merging | Darwin Family | 86.9% GPQA Diamond (#6/1252), no gradient training |
+| Training-free model merging | Darwin Family | 86.9% GPQA Diamond (#6/1252), no gradient training; paper withdrawn by arXiv |
+| Open-ended architecture discovery | EvoTreeNAD | 2.05% error on CIFAR-10 without a predefined search space |

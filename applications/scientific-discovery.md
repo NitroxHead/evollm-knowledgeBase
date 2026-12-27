@@ -28,7 +28,7 @@ Papers where LLM+evolution methods contributed to materials science, chemistry, 
 | Performance | Higher hit-rates and stronger Pareto fronts than generative and LLM-only baselines |
 | Validity | Chemically plausible, thermodynamically stable, property-aligned |
 
-**Paper:** "Accelerating Materials Design via LLM-Guided Evolutionary Search," arXiv:2510.22503, 2025.
+**Paper:** "Accelerating Materials Design via LLM-Guided Evolutionary Search," arXiv:2510.22503, ICLR 2026.
 
 **Method:** LLEMA (LLM-guided Evolution for Materials design)
 
@@ -119,6 +119,26 @@ Papers where LLM+evolution methods contributed to materials science, chemistry, 
 
 **Paper:** Xu, Borrett, "Beyond AI as Assistants: Toward Autonomous Discovery in Cosmology," arXiv:[2605.14791](https://arxiv.org/abs/2605.14791), 2026.
 
+**Related:** [AgenticEvolve](../projects/agenticevolve.md) was used to search for single-field inflation models that produce primordial black hole dark matter (arXiv:[2612.03968](https://arxiv.org/abs/2612.03968)).
+
+---
+
+## Baryon Acoustic Oscillation Reconstruction (MadEvolve)
+
+**Problem:** Reconstruction sharpens the baryon acoustic oscillation (BAO) signal in galaxy surveys, which tightens constraints on cosmic expansion.
+
+**Approach:** MadEvolve starts from standard reconstruction and evolves physically motivated changes on realistic mock surveys, using a MAP-Elites grid and islands. The resulting algorithm, TWIST, can be read and interpreted.
+
+| Test | Result |
+|---|---|
+| Independent mocks | Uncertainty reduced by 8% to 11% (isotropic scale) and 10% to 14% (Alcock-Paczynski parameter) |
+| DESI DR1 luminous red galaxies | Constraints tightened by up to **12%** and **15%** respectively |
+| Combined with CMB and supernova data | Preference for dynamical dark energy falls by 0.5 sigma, to 2.0 to 3.3 sigma depending on the supernova sample |
+
+**Significance:** To the authors' knowledge, these are the first cosmological parameter constraints from AI-based BAO reconstruction, and they come from public survey data.
+
+**Paper:** Zang, Bayer, Münchmeyer, "MadEvolve: LLM-Optimized BAO Reconstruction and Cosmological Constraints from DESI DR1," arXiv:[2612.36655](https://arxiv.org/abs/2612.36655), 2026. MadEvolve has also been applied to [trading systems](finance.md#bitcoin-trading-system-evolution-madevolve).
+
 ---
 
 ## Scientific Image Processing (CVEvolve)
@@ -149,7 +169,7 @@ Papers where LLM+evolution methods contributed to materials science, chemistry, 
 
 **Result:** GAE (Graph-Augmented Evolution) consistently matches or outperforms static LLM-driven baselines and achieves **state-of-the-art out-of-distribution** performance on nonlinear-oscillator symbolic regression.
 
-**Paper:** Chen, Cheng, "GAE: Graph-Augmented Evolution for Scientific Discovery via Reinforcement Optimization," arXiv:[2607.10127](https://arxiv.org/abs/2607.10127), 2026.
+**Paper:** Chen, Cheng, "GAE: Graph-Augmented Evolution for Scientific Discovery via Reinforcement Optimization," arXiv:[2607.10127](https://arxiv.org/abs/2607.10127), AI for Science Workshop at ICML 2026.
 
 ---
 
@@ -185,6 +205,108 @@ Papers where LLM+evolution methods contributed to materials science, chemistry, 
 
 ---
 
+## Entanglement-Assisted Quantum Codes (Researcher-in-the-Loop)
+
+**Problem:** Turn finite codes found by program search into a general, proved construction.
+
+**Approach:** AlphaEvolve campaigns produced finite qubit constructions. Researchers, working with a language model, generalized them into an infinite family and checked the proof. Lean verifies the formalized algebraic core.
+
+| Result | Detail |
+|---|---|
+| New family | [[n,1,n-1;n-q-1]]_q for prime powers q >= 3 at n >= 2q+1, and for q = 2 at odd n >= 5 |
+| Table gaps closed | **54**, with entanglement lifting |
+| Evidence released | 115 verified code records and ten checked nonexistence results |
+
+**Paper:** Baek, Won, Kim, "Researcher-in-the-Loop Evolutionary Discovery of Entanglement-Assisted Quantum Code Families," arXiv:[2610.41183](https://arxiv.org/abs/2610.41183), 2026.
+
+---
+
+## Quantum Circuit Design
+
+**Problem:** The cost of fault-tolerant quantum algorithms is dominated by a few primitives, measured in Toffoli gates and qubits.
+
+**Approach:** An LLM proposes circuit-generating programs, an independent evaluator verifies and scores them, and MAP-Elites keeps circuits with different gate and qubit trade-offs.
+
+| Task | Baseline (Toffoli, qubits) | Discovered | Cost reduction (product) |
+|---|---|---|---|
+| Fixed-point Gaussian | 2.4e4, 362 | 1,583, 139 | **39x** |
+| HHL rotation angle | 1.6e4, 300 | 1,348, 115 | **32x** |
+| Reed-Solomon decoder (DQI) | 5.1e6, 1,938 | 4.4e5, 1,837 | 12x |
+| Coulomb potential | 6,355, 252 | 1,140, 142 | 9.9x |
+| Lattice-gauge simulation | 1.3e6, 1,927 | 1.7e5, 1,859 | 7.7x |
+| Fe2S2 alias-Select | 5.5e4, 139 | 1.5e4, 126 | 4.1x |
+
+The paper reports no single gain figure for two further tasks. The Hermitian decoder has only a naive reversible baseline, and prior circuits for prime-field modular inversion trade gates against qubits in different ways. For modular inversion the search found a new reversible architecture that makes the classical divstep algorithm practical. Costs are logical gate and qubit counts, not measurements on hardware.
+
+**Paper:** Gu, Kemeny, Yelin, Lukin, "Discovering state-of-the-art quantum circuits with large language models," arXiv:[2610.22367](https://arxiv.org/abs/2610.22367), 2026.
+
+---
+
+## Quantum Circuit Compilation (LabEvolve)
+
+**Problem:** Evolve a compiler program that handles unseen circuits within a time limit.
+
+**Approach:** An LLM director plans from diagnostic measurements, LLM researchers run their own experiments, and a rule-based controller accepts a program only if it passes a paired statistical test.
+
+| Comparison at equal cost | Result |
+|---|---|
+| Four quantum compilation tasks vs ShinkaEvolve, GEPA, AIRA-dojo | Lowest mean test loss on 2 (one significant), second on 2 |
+| Two classical tasks (online bin packing, TSP) | Lowest mean test loss on both |
+| Online bin packing | Test loss down 58.7% from the start program, vs 30.1% for ShinkaEvolve |
+
+**Caveat:** One search run per framework and task, so variance between runs was not measured. The paper also introduces QCompileBench, with 3,168 instances.
+
+**Paper:** Hu, Upadhyay, Farooq, Siddique, "LabEvolve: Evidence-Driven Program Evolution for Quantum Circuit Compilation," arXiv:[2612.12168](https://arxiv.org/abs/2612.12168), AI2ASE Workshop at AAAI 2027.
+
+---
+
+## Scattering Amplitudes (Particle Physics)
+
+**Problem:** Programs that compute the same scattering amplitude can differ greatly in speed and numerical stability.
+
+**Approach:** Repository-scale coding agents work inside an external generate, evaluate, and select loop with frozen evaluators.
+
+| Target | Result |
+|---|---|
+| Split-helicity amplitudes | **805x** geometric-mean speed-up on the scored grid |
+| Arithmetic across 20 QCD and electroweak processes | 47.7x fewer operations, 5.9x faster in Python |
+| Pure-gluon test, n = 4 to 6 | Advantage over the tested Sherpa-Comix call grows from 10x to 277x, but the code remains 13.7x slower than specialized MadGraph5 Fortran at n = 6 |
+
+**Paper:** Gu, Krippendorf, "Scattering Amplitudes as Programs: Self-Evolving Search for Theory and Event Generation," arXiv:[2607.21629](https://arxiv.org/abs/2607.21629), 2026. Repository: [YiGu310/scattering-amplitudes-program-search](https://github.com/YiGu310/scattering-amplitudes-program-search).
+
+---
+
+## Seismic Data Reconstruction (SeisEvo)
+
+**Problem:** Design reconstruction operators for incomplete and noisy seismic data.
+
+**Approach:** Starting from a classical algorithm, a multi-agent search edits only the components the user has opened. Candidates that violate physical constraints are rejected. The output is a standalone algorithm with no neural network.
+
+| Task | Result |
+|---|---|
+| Interpolation, 30% to 70% of traces missing | **+3.49 dB** average SNR over classic POCS |
+| Interpolation with denoising | More than 7 dB over classic MSSA and more than 3 dB over a stronger rank-reduction baseline |
+
+**Paper:** Xu, Yu, Ma, "SeisEvo: Evolution of Seismic Data Reconstruction Algorithms by Agents," arXiv:[2608.18272](https://arxiv.org/abs/2608.18272), 2026.
+
+---
+
+## Drug Repurposing Hypotheses (HypoEvolve)
+
+**Problem:** Generate biological hypotheses that hold up against external evidence.
+
+**Approach:** A generational genetic algorithm coordinates specialized LLM agents that combine, revise, and assess a population of hypotheses.
+
+| Measure | HypoEvolve | Strongest of six baselines |
+|---|---|---|
+| DepMap selectivity (26 cancer types with data) | **0.171** | 0.115 |
+
+The full evaluation covers 34 cancer types. It also scores highest on the Open Targets measure. The evaluation uses existing databases, and no hypothesis was tested in the laboratory for this paper.
+
+**Paper:** Liu, Hu, Chen, et al., "HypoEvolve: Genetic Algorithms Enable Multi-Agent LLMs to Discover Scientific Hypotheses," arXiv:[2609.15938](https://arxiv.org/abs/2609.15938), 2026.
+
+---
+
 ## Critical Finding: Does LLM Evolution Actually Compound? (PTB-Search)
 
 **Problem:** Audit whether the generate → select → feed-back loop truly compounds discovery in **scientific equation discovery**, where finite samples make structure underdetermined.
@@ -200,6 +322,8 @@ Papers where LLM+evolution methods contributed to materials science, chemistry, 
 **Takeaway:** In this setting, the LLM is best understood as a *supplier of candidate terms*; the discovery is carried by external set-level selection, not by the evolutionary loop itself. An important calibration on where LLM+evolution does and does not add value.
 
 **Paper:** Li, "Dictionaries, Not Darwin: Set-Level Selection Beats LLM Evolution in Scientific Equation Discovery," arXiv:[2607.04108](https://arxiv.org/abs/2607.04108), 2026.
+
+**See also:** [Does the Evolutionary Loop Earn Its Cost?](../comparisons/does-evolution-help.md) collects later budget-matched studies on this question.
 
 ---
 
@@ -234,3 +358,10 @@ Papers where LLM+evolution methods contributed to materials science, chemistry, 
 | Symbolic regression (data-aware) | Programmatic Context Augmentation | Beats baselines on LLM-SRBench via code-based data analysis |
 | Quantum LDPC codes | Structured Concept Evolution | Discovers non-abelian qLDPC families via algebraic mutation grammar |
 | Equation discovery (audit) | PTB-Search | Shows evolution ≈ fresh sampling; set-level selection wins |
+| Cosmology (BAO) | MadEvolve | Tightens DESI DR1 constraints by up to 15% |
+| Quantum codes (entanglement-assisted) | AlphaEvolve + researchers | Proved infinite family, 54 table gaps closed |
+| Quantum circuits | LLM + MAP-Elites | 4.1x to 39x lower cost on six primitives |
+| Quantum compilation | LabEvolve | Lowest test loss on 2 of 4 quantum and 2 of 2 classical tasks at equal cost |
+| Scattering amplitudes | Coding agents in a selection loop | 805x speed-up on split-helicity amplitudes |
+| Seismic reconstruction | SeisEvo | +3.49 dB over classic POCS |
+| Drug repurposing | HypoEvolve | DepMap selectivity 0.171 vs 0.115 |

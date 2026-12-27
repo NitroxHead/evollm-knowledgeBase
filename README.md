@@ -27,7 +27,7 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 ```
 .
 ├── README.md
-├── projects/                 # Methods & tools (24 profiles)
+├── projects/                 # Methods & tools (29 profiles)
 │   ├── alphaevolve.md        #   Google DeepMind
 │   ├── funsearch.md          #   Google DeepMind
 │   ├── elm.md                #   OpenAI (foundational)
@@ -51,9 +51,14 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 │   ├── levi.md               #   Independent (sample-efficient)
 │   ├── code-evolve.md        #   Salesforce (multi-language code optimization)
 │   ├── mlevolve.md           #   Shanghai AI Lab (self-evolving MLE / algorithm discovery)
-│   └── famou.md              #   Baidu (adversarial-game strategy evolution)
+│   ├── famou.md              #   Baidu (adversarial-game strategy evolution)
+│   ├── agentdiscover.md      #   Texas A&M (agent-led search)
+│   ├── organon.md            #   Huawei (self-revising search)
+│   ├── agenticevolve.md      #   UCAS (agents that run experiments)
+│   ├── swarmevolve.md        #   Brown University (latent agent swarms)
+│   └── specevo.md            #   NUS / HUST Hanoi (small and frontier model roles)
 │
-├── applications/             # Applied results by domain (30+ papers)
+├── applications/             # Applied results by domain
 │   ├── mathematics.md        #   Cap sets, matrix mult, kissing number, packing...
 │   ├── algorithms-and-sat.md #   SAT solvers, complexity theory, kernel optimization
 │   ├── combinatorial-optimization.md  # TSP, bin packing, VRP, scheduling
@@ -63,7 +68,8 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 │   ├── neural-architecture-search.md  # NAS, model merging, alignment
 │   ├── competitive-programming.md     # ICFP, Hash Code, AtCoder, SWE-bench
 │   ├── finance.md              #   Quantitative trading strategy optimization
-│   └── healthcare-and-medicine.md     # Clinical decision pipelines
+│   ├── healthcare-and-medicine.md     # Clinical decision pipelines
+│   └── recommendation-and-advertising.md  # Bidding policies, recommenders
 │
 ├── taxonomy/                 # Classification and conceptual frameworks
 │   ├── overview.md           #   Three integration directions
@@ -73,7 +79,8 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 │
 ├── comparisons/              # Cross-project comparisons
 │   ├── comparison-table.md   #   Side-by-side tables
-│   └── mechanism-advantages.md  #   When each evolutionary mechanism gives an edge
+│   ├── mechanism-advantages.md  #   When each evolutionary mechanism gives an edge
+│   └── does-evolution-help.md   #   Budget-matched studies and audits
 │
 └── resources/                # Surveys, tools, and open problems
     ├── surveys.md            #   Academic survey papers
@@ -97,6 +104,7 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 | Competitive Programming | 1st place ICFP 2025, beat Hash Code top human score | [applications/competitive-programming.md](applications/competitive-programming.md) |
 | Finance & Quant Trading | Verifier-guided strategy optimization (Sharpe -0.3 → 0.54), evolved trading programs | [applications/finance.md](applications/finance.md) |
 | Healthcare & Medicine | Clinical triage accuracy 77% → 87%, interpretable decision pipelines | [applications/healthcare-and-medicine.md](applications/healthcare-and-medicine.md) |
+| Recommendation & Advertising | Bidding policy in full production (+6.67% GMV online), generative recommenders | [applications/recommendation-and-advertising.md](applications/recommendation-and-advertising.md) |
 
 ### Methods & Tools (How do they work?)
 
@@ -112,21 +120,22 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 | Salesforce | [CodeEvolve](projects/code-evolve.md) |
 | Shanghai AI Lab | [MLEvolve](projects/mlevolve.md) |
 | Baidu | [FAMOU](projects/famou.md) |
-| Academia | [ReEvo](projects/reevo.md), [EvoPrompt](projects/evoprompt.md), [EoH](projects/eoh.md), [LLMatic](projects/llmatic.md), [LLaMEA](projects/llamea.md), [EvoPrompting](projects/evoprompting.md) |
+| Huawei | [Organon](projects/organon.md) |
+| Academia | [ReEvo](projects/reevo.md), [EvoPrompt](projects/evoprompt.md), [EoH](projects/eoh.md), [LLMatic](projects/llmatic.md), [LLaMEA](projects/llamea.md), [EvoPrompting](projects/evoprompting.md), [AgentDiscover](projects/agentdiscover.md), [AgenticEvolve](projects/agenticevolve.md), [SwarmEvolve](projects/swarmevolve.md), [SpecEvo](projects/specevo.md) |
 | Community / Independent | [OpenEvolve](projects/openevolve.md), [LEVI](projects/levi.md) |
 
 #### By What Is Being Evolved
 
 | Category | Projects |
 |---|---|
-| Programs / Algorithms | [AlphaEvolve](projects/alphaevolve.md), [FunSearch](projects/funsearch.md), [ShinkaEvolve](projects/shinkaevolve.md), [ELM](projects/elm.md), [LLaMEA](projects/llamea.md), [EoH](projects/eoh.md), [CodeEvolve](projects/code-evolve.md), [LEVI](projects/levi.md), [MLEvolve](projects/mlevolve.md), [FAMOU](projects/famou.md) |
+| Programs / Algorithms | [AlphaEvolve](projects/alphaevolve.md), [FunSearch](projects/funsearch.md), [ShinkaEvolve](projects/shinkaevolve.md), [ELM](projects/elm.md), [LLaMEA](projects/llamea.md), [EoH](projects/eoh.md), [CodeEvolve](projects/code-evolve.md), [LEVI](projects/levi.md), [MLEvolve](projects/mlevolve.md), [FAMOU](projects/famou.md), [AgentDiscover](projects/agentdiscover.md), [AgenticEvolve](projects/agenticevolve.md), [SwarmEvolve](projects/swarmevolve.md), [SpecEvo](projects/specevo.md) |
 | Heuristics for Optimization | [ReEvo](projects/reevo.md), [EoH](projects/eoh.md) |
 | Text Prompts | [EvoPrompt](projects/evoprompt.md), [Promptbreeder](projects/promptbreeder.md), [OPRO](projects/opro.md), [GEPA](projects/gepa.md) |
 | Neural Architectures | [EvoPrompting](projects/evoprompting.md), [LLMatic](projects/llmatic.md) |
 | Reward Functions | [Eureka](projects/eureka.md) |
 | Models Themselves | [Evo Model Merge](projects/evo-model-merge.md) |
 | Agent Source Code (Self) | [Darwin Godel Machine](projects/darwin-godel-machine.md) |
-| Search Strategy Itself (Meta) | [EvoX](projects/evox.md) |
+| Search Strategy Itself (Meta) | [EvoX](projects/evox.md), [Organon](projects/organon.md) |
 
 ### Conceptual Resources
 
@@ -136,6 +145,7 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 - [Application Domains](taxonomy/application-domains.md) -- Domain overview with key results
 - [Comparison Table](comparisons/comparison-table.md) -- Side-by-side project comparison
 - [Mechanism Advantages](comparisons/mechanism-advantages.md) -- Which evolutionary mechanism gives an edge and when
+- [Does the Evolutionary Loop Earn Its Cost?](comparisons/does-evolution-help.md) -- Budget-matched studies and audits of evolved programs
 - [Survey Papers](resources/surveys.md) -- Academic surveys on the field
 - [Open Source Tools](resources/open-source.md) -- Available implementations
 - [Open Challenges](resources/challenges.md) -- Unsolved problems in the field
@@ -162,6 +172,12 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 | GEPA outperforms GRPO (RL) on 6 tasks with 35x fewer rollouts | GEPA | 2025 |
 | SOTA on MLE-Bench in half the runtime; beats AlphaEvolve on math tasks | MLEvolve | 2026 |
 | 1st place (hardware) at AAMAS 2026 MCTF adversarial-game competition | FAMOU | 2026 |
+| Matrix multiplication exponent lowered to 2.371177 | AlphaEvolve + new optimizer | 2026 |
+| 55 improved bounds on rectilinear crossing numbers | AlphaEvolve / OpenEvolve | 2026 |
+| All eight state-of-the-art combinatorial solvers improved | EpicCO | 2026 |
+| Quantum primitives with 4.1x to 39x lower gate-qubit cost | LLM + MAP-Elites | 2026 |
+| Tighter BAO constraints from DESI DR1 galaxy data (up to 15%) | MadEvolve | 2026 |
+| Evolved bidding policy deployed to all production traffic | ADAGE | 2026 |
 
 ## Timeline
 
@@ -204,9 +220,15 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
   │   ── FAMOU (Baidu) ─── Co-evolution wins AAMAS 2026 adversarial-game competition
   │   ── LLaMEA-MOBO / QDEvo / GAE / MeEvo / RAISE / SeaEvo ─── Algorithm-design and heuristic-QD advances
   │   ── "Dictionaries, Not Darwin" ─── Critical audit: evolution ≈ fresh sampling in equation discovery
-  │   ── Darwin Family / EvoPref / Evolution Fine-Tuning ─── Evolution turns on the LLM itself (merging, alignment, mid-training)
+  │   ── EvoPref / Evolution Fine-Tuning ─── Evolution turns on the LLM itself (alignment, mid-training)
   │   ── AlgoEvolve / MadEvolve ─── Evolved trading programs; new EDA results (Kernel Foundry, MappingEvolve)
   │   ── LLM-Guided Evolution (medical) / SCE (quantum LDPC codes) ─── New healthcare and quantum-EC domains
+  │   ── Budget-matched studies ─── Greedy refinement rivals evolutionary systems at equal cost
+  │   ── AlphaEvolve on omega ─── Matrix multiplication exponent below 2.371177
+  │   ── AgentDiscover / Organon / AgenticEvolve ─── Agents take over parts of the search loop
+  │   ── EpicCO / EvoPart ─── Complete solvers evolved past expert-built ones
+  │   ── MadEvolve on DESI DR1 ─── Evolved algorithm used for cosmological constraints
+  │   ── ADAGE (Alibaba) ─── Evolved bidding policy in full production
 ```
 
 ## Contributing

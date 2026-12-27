@@ -13,6 +13,7 @@ Papers where LLM+evolution methods designed heuristics for NP-hard optimization 
 | FunSearch | Outperforms First Fit and Best Fit on OR1-OR5 benchmarks; generalizes across problem sizes | Nature 2024 |
 | EoH | Surpasses FunSearch with fewer LLM queries | arXiv:2401.02051 |
 | EvoTune | Outperforms FunSearch baseline consistently | arXiv:2504.05108 |
+| AgenticEvolve | 3.42% to 4.46% mean excess over the L2 bound across three models, vs 5.54% to 6.13% for OpenEvolve | arXiv:[2610.31326](https://arxiv.org/abs/2610.31326) |
 
 **FunSearch insight:** Instead of always packing into the bin with least remaining capacity (Best Fit), only do so when the fit is very tight; otherwise use bins with more remaining space. This counter-intuitive strategy was new.
 
@@ -38,6 +39,7 @@ Papers where LLM+evolution methods designed heuristics for NP-hard optimization 
 |---|---|---|
 | ReEvo | Generated heuristics outperforming neural solvers in minutes | arXiv:2402.01145 |
 | HeurAgenix | Matches or exceeds specialized solvers | arXiv:2506.15196 |
+| EpicCO | Cuts the gap to best known from 0.238% to 0.089% by evolving a full state-of-the-art solver | arXiv:[2612.02477](https://arxiv.org/abs/2612.02477) |
 
 ---
 
@@ -124,20 +126,57 @@ A large family of LLM-based Automated Heuristic Design (LLM-AHD) frameworks appe
 | **HMACE** | Multi-agent (Proposer/Generator/Evaluator/Reflector) collaboration | arXiv:[2605.07214](https://arxiv.org/abs/2605.07214) |
 | **BEAM** | Bi-level GA (high-level structure) + MCTS (low-level placeholders); beats KaMIS on MIS | arXiv:[2604.12898](https://arxiv.org/abs/2604.12898) |
 | **A2DEPT** | Tree-structured evolution over full algorithms (not just code components) | arXiv:[2604.24043](https://arxiv.org/abs/2604.24043) |
-| **AHD Agent** | Tool-using RL-trained agent that retrieves targeted runtime evidence | arXiv:[2605.08756](https://arxiv.org/abs/2605.08756) |
+| **AHD Agent** | Tool-using RL-trained agent that retrieves targeted runtime evidence | arXiv:[2605.08756](https://arxiv.org/abs/2605.08756), AAAI 2027 |
 | **LaF-MCTS** | Three-tier hierarchical MCTS for large-scale CVRP (1000+ nodes) | arXiv:[2605.03339](https://arxiv.org/abs/2605.03339) |
 | **ReVEL** | Multi-turn reflective evolution with performance-profile grouping | arXiv:[2604.04940](https://arxiv.org/abs/2604.04940) |
 | **EvoStage** | Stagewise decomposition; beats human-expert designs for Adam scheduling and BO acquisition functions | arXiv:[2603.07970](https://arxiv.org/abs/2603.07970) |
 | **DyACE** | Dynamic co-evolution with receding-horizon control for perturbative heuristics | arXiv:[2603.13344](https://arxiv.org/abs/2603.13344) |
 | **DSevolve** | Quality-diverse rule portfolio for dynamic shop-floor scheduling | arXiv:[2603.27628](https://arxiv.org/abs/2603.27628) |
-| **CoupleEvo** | Coupled-subproblem heuristic evolution | arXiv:[2605.06341](https://arxiv.org/abs/2605.06341) |
+| **CoupleEvo** | Coupled-subproblem heuristic evolution | arXiv:[2605.06341](https://arxiv.org/abs/2605.06341), GECCO 2026 Workshop |
 | **Teacher-Aware Evolution** | Uses RL-trained policy as behavioral teacher for heuristic search | arXiv:[2605.10634](https://arxiv.org/abs/2605.10634) |
-| **QDEvo** | Multi-objective Quality-Diversity: unbounded archive keyed by code embeddings + hierarchical self-reflection; fights mode collapse | arXiv:[2607.11916](https://arxiv.org/abs/2607.11916) |
+| **QDEvo** | Multi-objective Quality-Diversity: unbounded archive keyed by code embeddings + hierarchical self-reflection; fights mode collapse | arXiv:[2607.11916](https://arxiv.org/abs/2607.11916), GECCO 2026 (poster) |
 | **MeEvo** | Cyclically couples Natural Evolution (code crossover/mutation) with Metacognitive Evolution (reflection over reasoning traces); lower variance on constrained tasks | arXiv:[2606.14202](https://arxiv.org/abs/2606.14202) |
 | **RAISE** | Robust AHD: an LLM-free inner loop searches worst-case adversarial instances so heuristics survive distribution shift (prior methods degrade up to 19x) | arXiv:[2606.31801](https://arxiv.org/abs/2606.31801) |
 | **SeaEvo** | Strategy-space layer that turns natural-language strategy into persistent population-level state; +20.6% avg across four systems benchmarks | arXiv:[2604.24372](https://arxiv.org/abs/2604.24372) |
+| **[SpecEvo](../projects/specevo.md)** | Small models search, a frontier model intervenes at fixed intervals, with the type of intervention set by how stalled the search is; 0.9133 on CO-Bench (36 problems) vs 0.8802 for LEVI in three hours | arXiv:[2610.28706](https://arxiv.org/abs/2610.28706) |
 
 **Trend:** The field has converged on multi-agent / multi-stage / tool-using designs as the next step beyond single-loop FunSearch/EoH-style evolution. **BEAM** stands out for producing a heuristic that outperforms KaMIS, a long-standing SOTA Maximum Independent Set solver. **QDEvo** attacks a recurring pathology of LLM heuristic search -- mode collapse into homogeneous populations -- by pairing Quality-Diversity with pre-trained code embeddings, and reports gains in both Hypervolume and Inverted Generational Distance over prior SOTA. A second sub-trend targets **what the search preserves and how robust it is**: **SeaEvo** keeps natural-language strategy as first-class population state (beyond transient mutation context), while **RAISE** hardens evolved heuristics against distribution shift via adversarial instance search, and **MeEvo** fuses reflection-based and population-based evolution.
+
+---
+
+## Improving State-of-the-Art Solvers (EpicCO)
+
+**Problem:** Most heuristic-design systems improve one function inside a simple solver. EpicCO asks whether LLM agents can improve complete solvers that experts have refined for years.
+
+**Approach:** One lead island and two scout islands evolve full solver implementations. Migration moves improvements to the lead, and paired statistical tests decide what is accepted. All experiments use Claude Opus 5.5.
+
+| Problem | Before | After |
+|---|---|---|
+| Capacitated vehicle routing (gap to best known) | 0.238% | **0.089%** |
+| Weighted vertex coloring (gap) | 3.80% | **1.51%** |
+| Maximum-weight independent set (gap) | 0.305% | **0.222%** |
+| Glass cutting (gap) | 41.09% | **12.73%** |
+| Critical node detection (vs best published) | 16.39% worse | **0.86% better** on average |
+
+It also improves job-shop scheduling, two-dimensional bin packing, and last-mile routing. Across 1,948 benchmark instances and route batches, the evolved solvers are better on 941, equal on 930, and worse on 77. Median LLM cost is US$57 per problem. The most common accepted changes were exact speed-ups that preserve the solver's search decisions (30 of 97).
+
+**Paper:** Zhang, Xu, Cao, "EpicCO: Evolving Frontier Solvers for Combinatorial Optimization with LLM Agents," arXiv:[2612.02477](https://arxiv.org/abs/2612.02477), 2026. Repository: [ZHANG-NI/EpicCO](https://github.com/ZHANG-NI/EpicCO).
+
+---
+
+## Mixed-Integer Programming Formulations (FormuEvo)
+
+**Problem:** The same optimization problem can be written as many equivalent mixed-integer programs, and solver time varies widely between them.
+
+**Approach:** Evolves executable modeling programs through LLM crossover, mutation, and repair. Solver statistics serve as feedback, and a structured memory carries modeling strategies to new problems.
+
+| Metric | Result |
+|---|---|
+| Solver acceleration | Up to **5.5x** |
+| Baselines | Expert-designed formulations and earlier LLM-based methods |
+| Transfer | Distilled strategies carry over to unseen problems and smaller models |
+
+**Paper:** Yuan, Peng, Bi, Zhang, Song, Cao, "FormuEvo: LLM-Guided Evolution for Discovering Solver-Efficient Mixed-Integer Programming Formulations," arXiv:[2608.23353](https://arxiv.org/abs/2608.23353), EMNLP 2026. Repository: [Xyz-yuanhf/formuevo](https://github.com/Xyz-yuanhf/formuevo).
 
 ---
 
@@ -182,3 +221,5 @@ A large family of LLM-based Automated Heuristic Design (LLM-AHD) frameworks appe
 | Hash Code | EvoTune | Surpassed top human score |
 | BBOB | LLaMEA | Beat CMA-ES and DE; Silver Humies Award |
 | Multi-objective BO | LLaMEA-MOBO | Beats qParEGO at ~60x lower cost (synthetic) |
+| Full solvers (8 problems) | EpicCO | Improves all eight state-of-the-art host solvers |
+| MIP formulations | FormuEvo | Up to 5.5x faster solving |

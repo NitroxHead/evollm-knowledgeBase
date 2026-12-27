@@ -39,10 +39,10 @@ MLEvolve is an LLM-based self-evolving multi-agent framework for end-to-end mach
 Extends MCTS with a directed graph. **Primary edges** preserve parent–child order and carry credit assignment (backpropagation); **reference edges** connect nodes across branches and non-adjacent levels, enabling cross-branch knowledge flow, trajectory reuse, and multi-branch aggregation. Four expansion types (primary, intra-branch evolution, cross-branch reference, multi-branch aggregation) are triggered by branch- and global-level stagnation detection. When there are no reference edges, the search reduces to standard MCTS.
 
 ### 2. Entropy-Inspired Progressive Exploration Schedule
-A time-dependent soft switch between UCT-based exploration (high entropy) and Elite-guided exploitation (low entropy) gradually concentrates compute on promising branches as the run progresses — critical under a fixed wall-clock budget.
+A time-dependent soft switch between UCT-based exploration (high entropy) and Elite-guided exploitation (low entropy) gradually concentrates compute on promising branches as the run progresses -- critical under a fixed wall-clock budget.
 
 ### 3. Retrospective Memory
-Pairs a curated **domain knowledge base** (cold-start priors per task type) with a **dynamic global memory** that automatically accumulates structured records (plan, outcome, analysis, feedback) and retrieves them via Reciprocal Rank Fusion over lexical + FAISS semantic search — no extra LLM calls for reflection. Stage-aware retrieval serves the planning and debugging stages differently.
+Pairs a curated **domain knowledge base** (cold-start priors per task type) with a **dynamic global memory** that automatically accumulates structured records (plan, outcome, analysis, feedback) and retrieves them via Reciprocal Rank Fusion over lexical + FAISS semantic search -- no extra LLM calls for reflection. Stage-aware retrieval serves the planning and debugging stages differently.
 
 ### 4. Hierarchical Planning with Adaptive Code Generation
 Decouples a module-level **Planner** (*what* to modify and *why*) from a **Coder** (*how* to implement it), which selects among **base** (full rewrite), **stepwise** (module-by-module), and **diff** (targeted edits) modes based on the current search state.
@@ -51,6 +51,8 @@ Decouples a module-level **Planner** (*what* to modify and *why*) from a **Coder
 
 - **MLE-Bench (75 Kaggle tasks):** 65.3% average medal rate under a 12-hour budget (half the standard 24h), state of the art across all reported methods. 100% valid-submission rate, 76.0% above-median rate, 34.7% gold-medal rate. Backbone: Gemini-3.1-Pro-preview.
 - **Cross-domain generalization:** Outperforms specialized algorithm-discovery methods including [AlphaEvolve](alphaevolve.md) and AlphaEvolve-v2 on 15 open-ended mathematical optimization tasks drawn from the AlphaEvolve suite.
+
+**Later comparison:** BayesianAgent (arXiv:[2612.12718](https://arxiv.org/abs/2612.12718)) replaces rule-based selection in the MLEvolve framework with Bayesian optimization. On the 22-task MLE-bench Lite subset it reports a 69.70% medal rate against 57.58% for its own rerun of MLEvolve, over three seeds with a 12-hour budget. These figures are not comparable with the 75-task result above.
 
 ## Paper
 
@@ -64,11 +66,11 @@ arXiv: [2606.06473](https://arxiv.org/abs/2606.06473) (June 2026)
 
 ## Key People
 
-- **Lei Bai**, **Bo Zhang**, **Xiangchao Yan** — Shanghai AI Laboratory (corresponding authors)
+- **Lei Bai**, **Bo Zhang**, **Xiangchao Yan** -- Shanghai AI Laboratory (corresponding authors)
 
 ## See Also
 
-- [AlphaEvolve](alphaevolve.md) — Beaten on the mathematical optimization subset; source of those tasks
-- [ShinkaEvolve](shinkaevolve.md) — Sample-efficient program evolution with adaptive sampling
-- [Darwin Godel Machine](darwin-godel-machine.md) — Self-improving agent code via MAP-Elites
-- [Neural Architecture Search](../applications/neural-architecture-search.md) — Related MLE / model-design applications
+- [AlphaEvolve](alphaevolve.md) -- Beaten on the mathematical optimization subset; source of those tasks
+- [ShinkaEvolve](shinkaevolve.md) -- Sample-efficient program evolution with adaptive sampling
+- [Darwin Godel Machine](darwin-godel-machine.md) -- Self-improving agent code via MAP-Elites
+- [Neural Architecture Search](../applications/neural-architecture-search.md) -- Related MLE / model-design applications
