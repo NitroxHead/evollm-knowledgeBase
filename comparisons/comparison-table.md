@@ -28,6 +28,9 @@
 | [CodeEvolve (Salesforce)](../projects/code-evolve.md) | Salesforce | 2026 | Java / Apex code | OpenEvolve + MCTS | Any | -- | arXiv |
 | [MLEvolve](../projects/mlevolve.md) | Shanghai AI Lab | 2026 | ML pipelines + algorithms (code) | Progressive MCGS (graph search) | Gemini | Yes | arXiv |
 | [FAMOU](../projects/famou.md) | Baidu | 2026 | Game strategies (code) | Co-evolution (adversarial) | Any | Yes | arXiv |
+| [AgentDiscover](../projects/agentdiscover.md) | Texas A&M | 2026 | Programs (code) | Agent-led, graph database | Claude Opus 5 / GPT-6 Sol | Yes | arXiv |
+| [Organon](../projects/organon.md) | Huawei | 2026 | Programs + its own search procedure | Self-revising evolutionary agent | DeepSeek-V4.1-Flash | Yes | arXiv |
+| [AgenticEvolve](../projects/agenticevolve.md) | UCAS | 2026 | Programs (code) | MAP-Elites + Islands, persistent agents | DeepSeek / GLM / Qwen | Yes | arXiv |
 
 ## By Scale of Impact
 
@@ -51,6 +54,8 @@
 4. **GEPA** -- De facto baseline for prompt evolution (DSPy module, widely benchmarked in 2026)
 5. **LEVI** -- 3-6x cost reduction at frontier-level performance via diversity-first search
 
+*Most rankings above come from each project's own evaluation. Independent budget-matched studies often find smaller differences between methods: see [Does the Evolutionary Loop Earn Its Cost?](does-evolution-help.md).*
+
 ## By Sample Efficiency
 
 | Project | Evaluations to SOTA | Compute Cost |
@@ -65,7 +70,7 @@
 ## By Openness
 
 ### Fully Open Source
-ELM/OpenELM, FunSearch, EvoPrompt, OPRO, ReEvo, EoH, LLaMEA, Eureka, ShinkaEvolve, Darwin Godel Machine, AI Scientist, OpenEvolve, GEPA, LEVI
+ELM/OpenELM, FunSearch, EvoPrompt, OPRO, ReEvo, EoH, LLaMEA, Eureka, ShinkaEvolve, Darwin Godel Machine, AI Scientist, OpenEvolve, GEPA, LEVI, AgentDiscover, Organon, AgenticEvolve
 
 ### Partially Open (Results/Problems Only)
 AlphaEvolve

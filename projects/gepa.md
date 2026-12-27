@@ -68,7 +68,7 @@ arXiv: [2507.19457](https://arxiv.org/abs/2507.19457) (July 2025)
 
 Integrated as a module in **DSPy**: `dspy.GEPA`
 
-## Adoption (as of May 2026)
+## Adoption (as of December 2026)
 
 GEPA appears as the primary baseline in numerous 2026 prompt-optimization papers:
 - **LEVI** (2605.09764) -- matches/exceeds GEPA at <50% rollout budget
@@ -77,6 +77,10 @@ GEPA appears as the primary baseline in numerous 2026 prompt-optimization papers
 - **p1** (2604.08801) -- prompt filtering on top of GEPA-style search
 - **FlashEvolve** (2605.08520) -- 3.5-4.9x throughput on GEPA workloads
 - **E-SPL** (2602.14697) -- joint RL + prompt evolution
+
+Extensions from late 2026:
+- **MO-GEPA** ([2612.41428](https://arxiv.org/abs/2612.41428)) -- Pareto search over accuracy and cost; the variant with a diversity-aware archive stays within 0.03 accuracy of single-objective GEPA at 2.3x to 9.2x lower inference cost
+- **Batched GEPA** ([2610.36774](https://arxiv.org/abs/2610.36774)) -- proposes several candidates per step; most runs finish in half the wall-clock time or less, most settings match or beat single mutation on held-out tests, and the best settings score higher on both tasks
 
 GEPA-Optimized prompting has also been applied to OpenACC code generation (2601.08884) and clinical risk-of-bias assessment (2512.01452).
 

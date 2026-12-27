@@ -13,6 +13,7 @@ Papers where LLM+evolution methods designed heuristics for NP-hard optimization 
 | FunSearch | Outperforms First Fit and Best Fit on OR1-OR5 benchmarks; generalizes across problem sizes | Nature 2024 |
 | EoH | Surpasses FunSearch with fewer LLM queries | arXiv:2401.02051 |
 | EvoTune | Outperforms FunSearch baseline consistently | arXiv:2504.05108 |
+| AgenticEvolve | 3.42% to 4.46% mean excess over the L2 bound across three models, vs 5.54% to 6.13% for OpenEvolve | arXiv:[2610.31326](https://arxiv.org/abs/2610.31326) |
 
 **FunSearch insight:** Instead of always packing into the bin with least remaining capacity (Best Fit), only do so when the fit is very tight; otherwise use bins with more remaining space. This counter-intuitive strategy was new.
 
@@ -38,6 +39,7 @@ Papers where LLM+evolution methods designed heuristics for NP-hard optimization 
 |---|---|---|
 | ReEvo | Generated heuristics outperforming neural solvers in minutes | arXiv:2402.01145 |
 | HeurAgenix | Matches or exceeds specialized solvers | arXiv:2506.15196 |
+| EpicCO | Cuts the gap to best known from 0.238% to 0.089% by evolving a full state-of-the-art solver | arXiv:[2612.02477](https://arxiv.org/abs/2612.02477) |
 
 ---
 
@@ -141,6 +143,42 @@ A large family of LLM-based Automated Heuristic Design (LLM-AHD) frameworks appe
 
 ---
 
+## Improving State-of-the-Art Solvers (EpicCO)
+
+**Problem:** Most heuristic-design systems improve one function inside a simple solver. EpicCO asks whether LLM agents can improve complete solvers that experts have refined for years.
+
+**Approach:** One lead island and two scout islands evolve full solver implementations. Migration moves improvements to the lead, and paired statistical tests decide what is accepted. All experiments use Claude Opus 5.5.
+
+| Problem | Before | After |
+|---|---|---|
+| Capacitated vehicle routing (gap to best known) | 0.238% | **0.089%** |
+| Weighted vertex coloring (gap) | 3.80% | **1.51%** |
+| Maximum-weight independent set (gap) | 0.305% | **0.222%** |
+| Glass cutting (gap) | 41.09% | **12.73%** |
+| Critical node detection (vs best published) | 16.39% worse | **0.86% better** on average |
+
+It also improves job-shop scheduling, two-dimensional bin packing, and last-mile routing. Across 1,948 benchmark instances and route batches, the evolved solvers are better on 941, equal on 930, and worse on 77. Median LLM cost is US$57 per problem. The most common accepted changes were exact speed-ups that preserve the solver's search decisions (30 of 97).
+
+**Paper:** Zhang, Xu, Cao, "EpicCO: Evolving Frontier Solvers for Combinatorial Optimization with LLM Agents," arXiv:[2612.02477](https://arxiv.org/abs/2612.02477), 2026. Repository: [ZHANG-NI/EpicCO](https://github.com/ZHANG-NI/EpicCO).
+
+---
+
+## Mixed-Integer Programming Formulations (FormuEvo)
+
+**Problem:** The same optimization problem can be written as many equivalent mixed-integer programs, and solver time varies widely between them.
+
+**Approach:** Evolves executable modeling programs through LLM crossover, mutation, and repair. Solver statistics serve as feedback, and a structured memory carries modeling strategies to new problems.
+
+| Metric | Result |
+|---|---|
+| Solver acceleration | Up to **5.5x** |
+| Baselines | Expert-designed formulations and earlier LLM-based methods |
+| Transfer | Distilled strategies carry over to unseen problems and smaller models |
+
+**Paper:** Yuan, Peng, Bi, Zhang, Song, Cao, "FormuEvo: LLM-Guided Evolution for Discovering Solver-Efficient Mixed-Integer Programming Formulations," arXiv:[2608.23353](https://arxiv.org/abs/2608.23353), 2026. Repository: [Xyz-yuanhf/formuevo](https://github.com/Xyz-yuanhf/formuevo).
+
+---
+
 ## Online Inventory Policies (InvEvolve)
 
 **Problem:** Generate inventory-control policies for online settings with **non-stationary demand** -- a dynamic setting where AlphaEvolve-style evolution (strong on static, structured problems) is not directly suited.
@@ -182,3 +220,5 @@ A large family of LLM-based Automated Heuristic Design (LLM-AHD) frameworks appe
 | Hash Code | EvoTune | Surpassed top human score |
 | BBOB | LLaMEA | Beat CMA-ES and DE; Silver Humies Award |
 | Multi-objective BO | LLaMEA-MOBO | Beats qParEGO at ~60x lower cost (synthetic) |
+| Full solvers (8 problems) | EpicCO | Improves all eight state-of-the-art host solvers |
+| MIP formulations | FormuEvo | Up to 5.5x faster solving |

@@ -205,6 +205,88 @@ AlphaEvolve modified compiler-generated IR code.
 
 ---
 
+## Hypergraph Partitioning (EvoPart)
+
+**Problem:** Hypergraph partitioning underlies VLSI physical design and scientific computing. The most influential tool (hMETIS) is closed source, and the leading open framework (KaHyPar) has about 27,000 lines of C++.
+
+**Approach:** Built on [OpenEvolve](../projects/openevolve.md), but evolves a whole solver. The MAP-Elites grid is indexed by behavior (running time and relative strength across k), programs are deduplicated by the partitions they produce, and per-instance cut and time are fed back to the model.
+
+| Comparison (ISPD98 and Titan23) | Result |
+|---|---|
+| Cut vs KaHyPar | **5.5% lower** in 70% of its wall time |
+| Cut vs hMETIS | **5.1% lower** at about the same wall time |
+| Code size | 1,186 lines, 22.5x less than KaHyPar |
+| Search cost | One 200-iteration run, starting from a round-robin program |
+
+30 of the 40 test instances were not seen during evolution.
+
+**Paper:** Zhu, Guo, Wang, Li, Wang, Lu, Xie, "EvoPart: An Open, Lightweight, and Strong Hypergraph Partitioner Evolved with LLM Coder," arXiv:[2612.32951](https://arxiv.org/abs/2612.32951), 2026. [Project page](https://hkust-zhiyao.github.io/EvoPart/).
+
+---
+
+## Chip Physical Design Flow (GoalEvolve)
+
+**Problem:** A gain at one stage of a physical design flow can disappear or cause harm at a later stage.
+
+**Approach:** Candidate algorithms are judged on the final result of the complete flow. The framework identifies the dominant unmet target and the responsible stage. A Teacher model turns that into source-level hypotheses, and parallel Student agents implement and test changes.
+
+| Comparison | Result |
+|---|---|
+| vs default OpenROAD, average over 8 ASAP7 designs | Post-route TNS **30.67%** better, leakage power 21.18% lower, dynamic power 9.42% lower |
+| vs Codex goal mode, 3 designs, matched budget | TNS 26.46% better, leakage power 12.38% lower, dynamic power 0.76% lower |
+
+**Paper:** Liu, Zhou, Ren, Wu, Wang, "GoalEvolve: From Handcrafted Algorithm Priors to Goal-Driven Evolution of Physical Design Algorithms," arXiv:[2608.16733](https://arxiv.org/abs/2608.16733), 2026.
+
+---
+
+## LLM Serving Throughput (Assay)
+
+**Problem:** A GPU kernel that is faster in a benchmark is not always faster inside a serving engine. The author saw kernels that were 1.10x faster in isolation cut end-to-end throughput by 55%.
+
+**Approach:** Agents propose kernels through evolutionary search and engine changes through a separate optimizer. Deterministic code makes every measurement and every acceptance decision, using staged validation and a paired A/B test.
+
+| Metric (Qwen3.5-4B, vLLM, one RTX 5090) | Result |
+|---|---|
+| Offline throughput | 16,366 tokens/s, **1.92x** the original configuration |
+| Gain added by the loop itself in its first 7.9 hours | 13.3% |
+| Quality | MMLU and GSM8K within 0.25 points of the original |
+
+**Caveat:** Most of the 1.92x came from two changes entered by the user and accepted through the same checks. The study covers one model, one GPU, and one operating point.
+
+**Paper:** Zhao, "Assay: Agents Propose, Code Disposes: Gate-Guarded Autonomous Optimization of LLM Inference Throughput," arXiv:[2612.31832](https://arxiv.org/abs/2612.31832), 2026.
+
+---
+
+## Wireless Receiver Algorithms (AI Telco Engineer)
+
+**Problem:** Design physical-layer algorithms that balance performance against complexity.
+
+| Task | Result |
+|---|---|
+| OTFS equalizer | Outperforms the best known solutions with **3.6x** lower latency than the strongest baseline |
+| Pilotless OFDM receiver with a custom constellation | First explicit algorithms to match state-of-the-art neural receivers |
+
+**Method:** LLM-driven evolutionary search with GPT-5.5.
+
+**Paper:** Aït Aoudia, Hoydis, Cammerer, Marti, Nimier-David, Roussel, Keller, "Autonomous Discovery of Wireless Communications Algorithms," arXiv:[2607.17762](https://arxiv.org/abs/2607.17762), 2026. Repository: [NVlabs/the-ai-telco-engineer](https://github.com/NVlabs/the-ai-telco-engineer).
+
+---
+
+## Traffic Signal Control (EvoSignal)
+
+**Problem:** Find signal control rules that adapt to demand and remain readable by engineers.
+
+**Approach:** Evolves modular programs (feature extraction, phase priority, optional network adjustment) from several established strategies. The final programs run without an LLM.
+
+| Metric | Result |
+|---|---|
+| Waiting time vs the best of 12 baselines, five simulated scenarios | **16.8% to 49.2%** lower |
+| Transfer | A program tuned for travel time and queue length stays in the top two on each metric in four unseen scenarios |
+
+**Paper:** Wang, Duan, Qin, Ling, Xu, Wang, Wang, Ma, "EvoSignal: LLM-Guided Evolutionary Design of Modular Traffic Signal Control Programs," arXiv:[2610.09563](https://arxiv.org/abs/2610.09563), 2026. Repository: [georgewanglz2019/EvoSignal](https://github.com/georgewanglz2019/EvoSignal).
+
+---
+
 ## Summary
 
 | System | Method | Impact | Status |
@@ -223,5 +305,10 @@ AlphaEvolve modified compiler-generated IR code.
 | GPU kernels | Kernel Foundry | Up to 100% correctness on KernelBench L2 | Research |
 | Technology mapping | MappingEvolve | 7.9-10% area reduction vs ABC/mockturtle | Research |
 | Approximate multipliers | Prompt-circuit co-evolution | Better error-area trade-offs vs EvoApproxLib | Research |
+| Hypergraph partitioning | EvoPart (OpenEvolve) | 5.5% lower cut than KaHyPar in 70% of its time | Research |
+| Physical design flow | GoalEvolve | 30.67% better post-route TNS vs default OpenROAD | Research |
+| LLM serving | Assay | 1.92x vLLM throughput, mostly from user-entered changes | Research |
+| Wireless receivers | AI Telco Engineer | 3.6x lower equalizer latency | Research |
+| Traffic signals | EvoSignal | 16.8% to 49.2% less waiting time | Simulation |
 
 **Note:** The "Barbarians at the Gate" paper (arXiv:2510.06189) is particularly notable for demonstrating that OpenEvolve can achieve significant systems optimizations for < $10 in LLM API costs.

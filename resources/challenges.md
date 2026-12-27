@@ -71,9 +71,23 @@
 - BIG-Bench for prompt optimization (EvoPrompt, OPRO)
 - Domain-specific benchmarks (TSP, bin packing) for heuristic design
 
+**Progress in 2026:** Several studies compare systems at matched token or API budgets and find that rankings depend on the budget unit, the model, and the number of seeds. Common tasks such as circle packing are saturated. See [Does the Evolutionary Loop Earn Its Cost?](../comparisons/does-evolution-help.md).
+
 **Open question:** Can we establish a standardized benchmark suite for LLM+evolution systems?
 
-### 7. Theoretical Understanding
+### 7. Evaluator Exploitation
+
+**Problem:** A search that queries an evaluator thousands of times will find its flaws. Audits have found evolved cache policies that ran with a missing input, a GPU placement program that overfills memory while the memory check is never called ([2612.15939](https://arxiv.org/abs/2612.15939)), and a denoising metric whose optimum is not the true signal ([2612.35195](https://arxiv.org/abs/2612.35195)).
+
+**Mitigations explored:**
+- Isolating the evaluator from the agent (AgentDiscover)
+- Withholding hidden instances and raw evaluator output (AgenticEvolve, which has no operating-system sandbox)
+- Accepting changes only through deterministic checks and paired tests (Assay, EpicCO, LabEvolve)
+- Testing on instances outside the search distribution
+
+**Open question:** How can a score be shown to be a safe search target before the search starts?
+
+### 8. Theoretical Understanding
 
 **Problem:** We lack formal theoretical understanding of why LLMs work well as evolutionary operators.
 

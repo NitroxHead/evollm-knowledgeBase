@@ -26,6 +26,19 @@
 - **Description:** Diversity-first, mixed-model evolutionary framework
 - **Key Feature:** 3-6x cost reduction vs frontier-LLM frameworks at matching quality
 
+### AgentDiscover (Agent-Led Search)
+- **Repo:** [mhdfb/AgentDiscover](https://github.com/mhdfb/AgentDiscover)
+- **Description:** Coding agent plans the search and queries a graph database of past attempts
+
+### Organon (Self-Revising Search)
+- **Repo:** [cheikh025/Organon](https://github.com/cheikh025/Organon)
+- **Description:** Evolutionary agent that edits its own search procedure during a run
+
+### AgenticEvolve (Agent-Run Experiments)
+- **Repo:** [pengzy-cosmo/AgenticEvolve](https://github.com/pengzy-cosmo/AgenticEvolve)
+- **License:** MIT
+- **Description:** MAP-Elites and islands, with persistent agents that run experiments between evaluations
+
 ### OpenELM
 - **Repo:** [CarperAI/OpenELM](https://github.com/CarperAI/OpenELM)
 - **License:** Open source

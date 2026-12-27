@@ -133,6 +133,24 @@ Compared against MOEA/D, SMS-EMOA, CMA-ES, and gradient baselines (DPO/IPO/KTO/O
 
 ---
 
+## Architecture Discovery Without a Search Space (EvoTreeNAD)
+
+**Problem:** Discover trainable architectures without a seed design or a predefined search space.
+
+**Approach:** A genealogy tree grows from an empty root, and each node is a complete architecture. High-percentile scores over a node and its descendants decide which lineage to extend. One agent proposes a variant and another implements it.
+
+| Benchmark | Result |
+|---|---|
+| CIFAR-10 test error | **2.05% +/- 0.06** |
+| CIFAR-100 test error | **15.09% +/- 0.22** |
+| MedMNIST-v2 | Better than the strongest listed baseline on all six tasks |
+
+A controlled CIFAR-10 study also shows gains over direct generation and greedy best-of-N continuation.
+
+**Paper:** Yu, Jiu, Lan, Jiang, "EvoTreeNAD: Genealogy-Guided Evolution for LLM-Driven Neural Architecture Discovery," arXiv:[2609.29016](https://arxiv.org/abs/2609.29016), 2026.
+
+---
+
 ## Summary
 
 | Application | Method | Key Achievement |
@@ -145,3 +163,4 @@ Compared against MOEA/D, SMS-EMOA, CMA-ES, and gradient baselines (DPO/IPO/KTO/O
 | Learning to evolve (mid-training) | Evolution Fine-Tuning | +10.22% cross-task; internalizes search into weights |
 | Model merging recipes | Evo Model Merge | SOTA Japanese Math LLM |
 | Training-free model merging | Darwin Family | 86.9% GPQA Diamond (#6/1252), no gradient training |
+| Open-ended architecture discovery | EvoTreeNAD | 2.05% error on CIFAR-10 without a predefined search space |

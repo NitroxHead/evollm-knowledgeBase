@@ -265,7 +265,7 @@ ReEvo and EoH were compared on five COPs (TSP, CVRP, OP, MKP, BPP) with black-bo
 | **Prompt optimization** | Meta-evolution of mutation prompts | Promptbreeder | Self-referential improvement discovers better mutation strategies; 39-80% drop without it |
 | **Simple problem, expensive evaluation** | (1+1) ES with LLM mutation | LLaMEA | Minimal infrastructure; each LLM call produces high-quality mutations when the problem is well-scoped |
 
-*[Editorial note]* This table represents the strongest available evidence from paper ablations, but many pairwise comparisons have not been run. Most projects have only been tested on their own benchmark suites. True apples-to-apples comparisons across all systems on the same benchmarks remain rare.
+*[Editorial note]* This table represents the strongest available evidence from paper ablations, but many pairwise comparisons have not been run. Most projects have only been tested on their own benchmark suites. True apples-to-apples comparisons across all systems on the same benchmarks were rare when this table was written. Several appeared in the second half of 2026 and qualify the picture above: see [Does the Evolutionary Loop Earn Its Cost?](does-evolution-help.md).
 
 ---
 
