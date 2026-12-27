@@ -37,6 +37,7 @@ Before evaluating a candidate, ShinkaEvolve embeds its mutable code segments and
 - ShinkaEvolve ablation (Lange et al., [2509.19349](https://arxiv.org/abs/2509.19349), Figure 9 right panel): embedding-based rejection "strongly outperformed" no rejection sampling on circle packing. This was described as the single highest-impact component in the ablation study.
 - The paper found that adding an LLM-as-novelty-judge on top of embedding rejection provided only "marginal improvements," suggesting embedding similarity is already an effective proxy for novelty.
 - **Why it matters for the search:** Without rejection, LLMs frequently produce near-duplicate mutations. Evaluating these wastes the limited budget. ShinkaEvolve achieved comparable results to AlphaEvolve on circle packing using ~150 evaluations vs thousands+, and the paper attributes much of this efficiency to novelty rejection preventing wasted evaluations.
+- **Variant before generation:** [SwarmEvolve](../projects/swarmevolve.md) (Jiang, Karniadakis, [2611.08483](https://arxiv.org/abs/2611.08483)) filters agents by the distance between their hidden states before any program is written. This takes seconds per run, against 4.5 minutes of a 60-minute run for the novelty checks of ShinkaEvolve. The paper reports no ablation of the filter alone.
 
 ### Summary: When Each Diversity Mechanism Has the Edge
 
@@ -170,6 +171,16 @@ A UCB1 multi-armed bandit tracks which LLM (from GPT, Gemini, Claude, DeepSeek f
 - ShinkaEvolve ablation (Figure 9, middle panel): Bandit-based ensemble slightly outperformed fixed uniform ensemble, which outperformed single LLM. This component showed "moderate" impact -- the smallest of the three ablated components (Lange et al., [2509.19349](https://arxiv.org/abs/2509.19349)).
 - **Why it helps:** Different LLMs have different strengths for different mutation types. The bandit adaptively concentrates budget on the most productive model for the current evolutionary phase.
 
+### Role Split Between Small and Frontier Models
+
+**Used by:** LEVI, SpecEvo
+
+Small models generate most candidates, and a frontier model is called rarely for larger changes. In SpecEvo the type of frontier call depends on how stagnant the search is.
+
+**Evidence:**
+- [SpecEvo](../projects/specevo.md) (Hieu et al., [2610.28706](https://arxiv.org/abs/2610.28706), Table 1): at 500 model calls it has the best mean on five of six mathematics tasks, against LEVI, RelayEvolve, a small model alone, a fixed switch, random choice, and a bandit. It uses the frontier model for 2.4% of calls, compared with 50.2% for the bandit and 89.0% for RelayEvolve.
+- Ablation on two tasks (Table 3): removing the Navigator (the frontier model's periodic interventions) lowers the mean score by 2.25% and 9.42%, and removing the small-model Advisor lowers it by 3.82% and 6.09%.
+
 ---
 
 ## 5. Population Structure: (1+1) ES vs Full Population
@@ -279,7 +290,9 @@ ReEvo and EoH were compared on five COPs (TSP, CVRP, OP, MKP, BPP) with black-bo
 - Ma et al., "Eureka: Human-Level Reward Design via Coding Large Language Models," arXiv: [2310.12931](https://arxiv.org/abs/2310.12931), ICLR 2024
 - Fernando et al., "Promptbreeder: Self-Referential Self-Improvement Via Prompt Evolution," arXiv: [2309.16797](https://arxiv.org/abs/2309.16797), ICML 2024
 - Guo et al., "Connecting Large Language Models with Evolutionary Algorithms Yields Powerful Prompt Optimizers," arXiv: [2309.08532](https://arxiv.org/abs/2309.08532), ICLR 2024
-- Yang et al., "Large Language Models as Optimizers," arXiv: [2309.03409](https://arxiv.org/abs/2309.03409)
+- Yang et al., "Large Language Models as Optimizers," arXiv: [2309.03409](https://arxiv.org/abs/2309.03409), ICLR 2024
 - Lehman et al., "Evolution through Large Models," arXiv: [2206.08896](https://arxiv.org/abs/2206.08896) (2022)
 - LLaMEA, arXiv: [2405.20132](https://arxiv.org/abs/2405.20132), IEEE TEVC 2024
+- Jiang, Karniadakis, "SwarmEvolve: Latent Agent Swarms for Evolutionary Discovery and Optimization," arXiv: [2611.08483](https://arxiv.org/abs/2611.08483) (2026)
+- Hieu, Zhu, Long, Kan, "SpecEvo: Speculative Evolution with Large Language Models for Cost-Efficient Scientific Discovery," arXiv: [2610.28706](https://arxiv.org/abs/2610.28706) (2026)
 - Davis, "Some Comments on AlphaEvolve," [NYU CS](https://cs.nyu.edu/~davise/papers/FunSearch.pdf)

@@ -50,6 +50,7 @@ The LLM sees a trajectory of (solution, score) pairs and learns to propose impro
 **"Large Language Models as Optimizers"**
 Chengrun Yang, Xuezhi Wang, Yifeng Lu, Hanxiao Liu, Quoc V. Le, Denny Zhou, Xinyun Chen
 arXiv: [2309.03409](https://arxiv.org/abs/2309.03409)
+ICLR 2024
 
 ## Repository
 

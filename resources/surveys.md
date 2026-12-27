@@ -4,6 +4,7 @@
 
 ### 1. Evolutionary Computation and Large Language Models: A Survey (2025)
 - **arXiv:** [2505.15741](https://arxiv.org/abs/2505.15741)
+- **Journal:** Computer Science Review, Volume 63, Part A, 2027
 - **Scope:** Broad survey covering both directions of LLM+EA integration
 - **Year:** 2025
 
@@ -14,6 +15,7 @@
 
 ### 3. A Systematic Survey on Large Language Models for Evolutionary Optimization (2025)
 - **arXiv:** [2509.08269](https://arxiv.org/abs/2509.08269)
+- **Journal:** IEEE CIM (accepted)
 - **Scope:** Systematic review of LLMs in evolutionary optimization
 - **Year:** 2025
 
@@ -25,6 +27,7 @@
 
 ### 5. Large Language Models as Evolutionary Optimizers (2024)
 - **arXiv:** [2310.19046](https://arxiv.org/abs/2310.19046)
+- **Venue:** CEC 2024
 - **Scope:** Focused on LLMs as optimization tools
 - **Year:** 2024
 
@@ -44,7 +47,7 @@ These survey the broader "self-evolving / self-improving agent" literature, of w
 ### Self-Improvements in Modern Agentic Systems: A Survey (2026)
 - **arXiv:** [2607.13104](https://arxiv.org/abs/2607.13104)
 - **Authors:** Ren, Chen, Guo et al. (incl. Mingchen Zhuge, Jürgen Schmidhuber)
-- **Scope:** Frames a modern agent as a foundation model coupled to an operational scaffold (prompts, memory, tools, control logic) and formalizes self-improvement as a self-induced update operator over parameters or scaffold. Organizes prior work by update target and driving signal. Companion list: [awesome-Self-Improving-Agents](https://github.com/selfimproving-agent/awesome-Self-Improving-Agents).
+- **Scope:** Frames a modern agent as a foundation model coupled to an operational scaffold (prompts, memory, tools, control logic) and formalizes self-improvement as a self-induced update operator over parameters or scaffold. Organizes prior work by update target and driving signal. Companion list: [Awesome-Self-Improving-Agents](https://github.com/selfimproving-agent/Awesome-Self-Improving-Agents).
 - **Year:** 2026
 
 ## Curated Resource Lists
@@ -71,6 +74,7 @@ These survey the broader "self-evolving / self-improving agent" literature, of w
 
 ### Rethinking Code Similarity for Automated Algorithm Design with LLMs (2026)
 - **arXiv:** [2603.02787](https://arxiv.org/abs/2603.02787)
+- **Venue:** ICLR 2026
 - **Scope:** Proposes BehaveSim, an algorithmic-similarity measure based on problem-solving trajectories (DTW alignment of intermediate solutions). Integrating into FunSearch/EoH promotes behavioral diversity and improves LLM-AAD across three AAD tasks.
 - **Year:** 2026
 

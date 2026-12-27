@@ -58,6 +58,7 @@
 - OpenEvolve supports any OpenAI-compatible API including local models
 - ShinkaEvolve's bandit selector can include open-weight models
 - Studies comparing open vs closed models on evolutionary tasks
+- [SwarmEvolve](../projects/swarmevolve.md) with Qwen3 8B improves on three of the 16 AlphaEvolve constructions it was tested on, and stays well behind on the hexagon, Heilbronn, and kissing number problems
 
 **Open question:** Can open-weight models match proprietary ones for evolutionary code generation?
 

@@ -141,7 +141,7 @@ AlphaEvolve modified compiler-generated IR code.
 
 **Method:** OrderPlace -- proxy-guided LLM evolution over code-level ordering policies (static scoring metrics through dynamic physics-inspired mechanisms).
 
-**Paper:** Mo, Liu, Xu, Wu, "Order Matters: Unveiling the Hidden Impact of Macro Placement Sequences via Proxy-Guided LLM Evolution," arXiv:[2606.08904](https://arxiv.org/abs/2606.08904), 2026.
+**Paper:** Mo, Liu, Xu, Wu, "Order Matters: Unveiling the Hidden Impact of Macro Placement Sequences via Proxy-Guided LLM Evolution," arXiv:[2606.08904](https://arxiv.org/abs/2606.08904), ICML 2026.
 
 ---
 
@@ -201,7 +201,7 @@ AlphaEvolve modified compiler-generated IR code.
 |---|---|
 | vs highly optimized EvoApproxLib circuits | Improved error-area trade-offs across several target objectives |
 
-**Paper:** Tomasovic, Sekanina, "Multi-Objective Coevolution of Prompts and Templates for Circuit Approximation," arXiv:[2606.13089](https://arxiv.org/abs/2606.13089), 2026.
+**Paper:** Tomasovic, Sekanina, "Multi-Objective Coevolution of Prompts and Templates for Circuit Approximation," arXiv:[2606.13089](https://arxiv.org/abs/2606.13089), PPSN 2026.
 
 ---
 
@@ -220,7 +220,7 @@ AlphaEvolve modified compiler-generated IR code.
 
 30 of the 40 test instances were not seen during evolution.
 
-**Paper:** Zhu, Guo, Wang, Li, Wang, Lu, Xie, "EvoPart: An Open, Lightweight, and Strong Hypergraph Partitioner Evolved with LLM Coder," arXiv:[2612.32951](https://arxiv.org/abs/2612.32951), 2026. [Project page](https://hkust-zhiyao.github.io/EvoPart/).
+**Paper:** Zhu, Guo, Wang, Li, Wang, Lu, Xie, "EvoPart: An Open, Lightweight, and Strong Hypergraph Partitioner Evolved with LLM Coder," arXiv:[2612.32951](https://arxiv.org/abs/2612.32951), ICLR 2027. [Project page](https://hkust-zhiyao.github.io/EvoPart/).
 
 ---
 

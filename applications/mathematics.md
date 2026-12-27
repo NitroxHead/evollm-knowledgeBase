@@ -76,6 +76,7 @@ Progressive improvement timeline:
 | Sep 2025 | ShinkaEvolve | **2.63597771** | ~150 | arXiv:2509.19349 |
 | Nov 2025 | ThetaEvolve | 2.63598308 | Low | arXiv:2511.23473 |
 | Sep 2026 | Hill Sampling (greedy, no archive) | **2.635983085** | 14 rounds of 512 samples | arXiv:[2609.25510](https://arxiv.org/abs/2609.25510) |
+| Nov 2026 | [SwarmEvolve](../projects/swarmevolve.md) (Qwen3 8B) | 2.635983 | 60 minutes on one GPU | arXiv:[2611.08483](https://arxiv.org/abs/2611.08483) |
 
 **Key insight:** ShinkaEvolve surpassed AlphaEvolve with orders of magnitude fewer evaluations, demonstrating sample efficiency.
 
@@ -91,8 +92,9 @@ Progressive improvement timeline:
 |---|---|---|---|
 | 2016 | Best human | ~0.380927 | -- |
 | May 2025 | AlphaEvolve | ~0.380924 | arXiv:2506.13131 |
-| Jan 2026 | TTT-Discover | **0.380876** | arXiv:2601.16175 |
+| Jan 2026 | TTT-Discover | 0.380876 | arXiv:2601.16175 |
 | Sep 2026 | Hill Sampling | 0.380885 | arXiv:[2609.25510](https://arxiv.org/abs/2609.25510) |
+| Nov 2026 | EinsteinArena leaderboard | **0.3808563** | cited in arXiv:[2611.08483](https://arxiv.org/abs/2611.08483) |
 
 **Lower bound:** The Station raised it from 0.37912 to **0.380552** (arXiv:[2608.23691](https://arxiv.org/abs/2608.23691)), which leaves a much smaller gap to the upper bound.
 
@@ -117,11 +119,13 @@ Progressive improvement timeline:
 |---|---|---|
 | Best human | 0.8892 | -- |
 | AlphaEvolve v1 | >= 0.8962 | arXiv:2506.13131 |
+| SwarmEvolve (Qwen3 14B, 60 minutes on one GPU) | 0.931424 | arXiv:[2611.08483](https://arxiv.org/abs/2611.08483) |
 | CodeEvolve | 0.93768 | arXiv:2510.14150 |
 | TTT-Discover | 0.9591 | arXiv:2601.16175 |
 | AlphaEvolve (second study) | 0.961021 | arXiv:2511.02864 |
 | SimpleTES | 0.962694 | cited in arXiv:[2608.23691](https://arxiv.org/abs/2608.23691) |
-| AgentDiscover | **0.96275** | arXiv:[2610.05334](https://arxiv.org/abs/2610.05334) |
+| AgentDiscover | 0.96275 | arXiv:[2610.05334](https://arxiv.org/abs/2610.05334) |
+| EinsteinArena leaderboard (November 2026) | **0.963588** | cited in arXiv:[2611.08483](https://arxiv.org/abs/2611.08483) |
 
 ---
 
@@ -162,6 +166,8 @@ AlphaEvolve discovered a construction based on removing 8 low-degree algebraic s
 | Larger side length | **3.931** (~0.3% edge, ~0.6% area reduction) | AlphaEvolve |
 
 **Insight:** Tilting inner hexagons at varying angles (not uniform alignment) yields denser packings.
+
+**Later result:** Erich's Packing Center lists a verified side length of 3.924501 as of November 2026 (cited in arXiv:[2611.08483](https://arxiv.org/abs/2611.08483)).
 
 ---
 

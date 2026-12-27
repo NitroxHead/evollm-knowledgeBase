@@ -126,18 +126,19 @@ A large family of LLM-based Automated Heuristic Design (LLM-AHD) frameworks appe
 | **HMACE** | Multi-agent (Proposer/Generator/Evaluator/Reflector) collaboration | arXiv:[2605.07214](https://arxiv.org/abs/2605.07214) |
 | **BEAM** | Bi-level GA (high-level structure) + MCTS (low-level placeholders); beats KaMIS on MIS | arXiv:[2604.12898](https://arxiv.org/abs/2604.12898) |
 | **A2DEPT** | Tree-structured evolution over full algorithms (not just code components) | arXiv:[2604.24043](https://arxiv.org/abs/2604.24043) |
-| **AHD Agent** | Tool-using RL-trained agent that retrieves targeted runtime evidence | arXiv:[2605.08756](https://arxiv.org/abs/2605.08756) |
+| **AHD Agent** | Tool-using RL-trained agent that retrieves targeted runtime evidence | arXiv:[2605.08756](https://arxiv.org/abs/2605.08756), AAAI 2027 |
 | **LaF-MCTS** | Three-tier hierarchical MCTS for large-scale CVRP (1000+ nodes) | arXiv:[2605.03339](https://arxiv.org/abs/2605.03339) |
 | **ReVEL** | Multi-turn reflective evolution with performance-profile grouping | arXiv:[2604.04940](https://arxiv.org/abs/2604.04940) |
 | **EvoStage** | Stagewise decomposition; beats human-expert designs for Adam scheduling and BO acquisition functions | arXiv:[2603.07970](https://arxiv.org/abs/2603.07970) |
 | **DyACE** | Dynamic co-evolution with receding-horizon control for perturbative heuristics | arXiv:[2603.13344](https://arxiv.org/abs/2603.13344) |
 | **DSevolve** | Quality-diverse rule portfolio for dynamic shop-floor scheduling | arXiv:[2603.27628](https://arxiv.org/abs/2603.27628) |
-| **CoupleEvo** | Coupled-subproblem heuristic evolution | arXiv:[2605.06341](https://arxiv.org/abs/2605.06341) |
+| **CoupleEvo** | Coupled-subproblem heuristic evolution | arXiv:[2605.06341](https://arxiv.org/abs/2605.06341), GECCO 2026 Workshop |
 | **Teacher-Aware Evolution** | Uses RL-trained policy as behavioral teacher for heuristic search | arXiv:[2605.10634](https://arxiv.org/abs/2605.10634) |
-| **QDEvo** | Multi-objective Quality-Diversity: unbounded archive keyed by code embeddings + hierarchical self-reflection; fights mode collapse | arXiv:[2607.11916](https://arxiv.org/abs/2607.11916) |
+| **QDEvo** | Multi-objective Quality-Diversity: unbounded archive keyed by code embeddings + hierarchical self-reflection; fights mode collapse | arXiv:[2607.11916](https://arxiv.org/abs/2607.11916), GECCO 2026 (poster) |
 | **MeEvo** | Cyclically couples Natural Evolution (code crossover/mutation) with Metacognitive Evolution (reflection over reasoning traces); lower variance on constrained tasks | arXiv:[2606.14202](https://arxiv.org/abs/2606.14202) |
 | **RAISE** | Robust AHD: an LLM-free inner loop searches worst-case adversarial instances so heuristics survive distribution shift (prior methods degrade up to 19x) | arXiv:[2606.31801](https://arxiv.org/abs/2606.31801) |
 | **SeaEvo** | Strategy-space layer that turns natural-language strategy into persistent population-level state; +20.6% avg across four systems benchmarks | arXiv:[2604.24372](https://arxiv.org/abs/2604.24372) |
+| **[SpecEvo](../projects/specevo.md)** | Small models search, a frontier model intervenes at fixed intervals, with the type of intervention set by how stalled the search is; 0.9133 on CO-Bench (36 problems) vs 0.8802 for LEVI in three hours | arXiv:[2610.28706](https://arxiv.org/abs/2610.28706) |
 
 **Trend:** The field has converged on multi-agent / multi-stage / tool-using designs as the next step beyond single-loop FunSearch/EoH-style evolution. **BEAM** stands out for producing a heuristic that outperforms KaMIS, a long-standing SOTA Maximum Independent Set solver. **QDEvo** attacks a recurring pathology of LLM heuristic search -- mode collapse into homogeneous populations -- by pairing Quality-Diversity with pre-trained code embeddings, and reports gains in both Hypervolume and Inverted Generational Distance over prior SOTA. A second sub-trend targets **what the search preserves and how robust it is**: **SeaEvo** keeps natural-language strategy as first-class population state (beyond transient mutation context), while **RAISE** hardens evolved heuristics against distribution shift via adversarial instance search, and **MeEvo** fuses reflection-based and population-based evolution.
 
@@ -175,7 +176,7 @@ It also improves job-shop scheduling, two-dimensional bin packing, and last-mile
 | Baselines | Expert-designed formulations and earlier LLM-based methods |
 | Transfer | Distilled strategies carry over to unseen problems and smaller models |
 
-**Paper:** Yuan, Peng, Bi, Zhang, Song, Cao, "FormuEvo: LLM-Guided Evolution for Discovering Solver-Efficient Mixed-Integer Programming Formulations," arXiv:[2608.23353](https://arxiv.org/abs/2608.23353), 2026. Repository: [Xyz-yuanhf/formuevo](https://github.com/Xyz-yuanhf/formuevo).
+**Paper:** Yuan, Peng, Bi, Zhang, Song, Cao, "FormuEvo: LLM-Guided Evolution for Discovering Solver-Efficient Mixed-Integer Programming Formulations," arXiv:[2608.23353](https://arxiv.org/abs/2608.23353), EMNLP 2026. Repository: [Xyz-yuanhf/formuevo](https://github.com/Xyz-yuanhf/formuevo).
 
 ---
 

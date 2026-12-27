@@ -61,6 +61,7 @@ GEPA's central claim is that **language-space feedback** (natural-language refle
 **"GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning"**
 Lakshya A Agrawal, Shangyin Tan, Dilara Soylu, Noah Ziems, Rishi Khare, Krista Opsahl-Ong, Arnav Singhvi, Herumb Shandilya, Michael J Ryan, Meng Jiang, Christopher Potts, Koushik Sen, Alexandros G. Dimakis, Ion Stoica, Dan Klein, Matei Zaharia, Omar Khattab
 arXiv: [2507.19457](https://arxiv.org/abs/2507.19457) (July 2025)
+ICLR 2026 (Oral)
 
 ## Repository
 
@@ -76,11 +77,11 @@ GEPA appears as the primary baseline in numerous 2026 prompt-optimization papers
 - **ContraPrompt** (2604.17937) -- outperforms GEPA on 4 reasoning benchmarks
 - **p1** (2604.08801) -- prompt filtering on top of GEPA-style search
 - **FlashEvolve** (2605.08520) -- 3.5-4.9x throughput on GEPA workloads
-- **E-SPL** (2602.14697) -- joint RL + prompt evolution
+- **E-SPL** (2602.14697, NeurIPS 2026) -- joint RL + prompt evolution
 
 Extensions from late 2026:
-- **MO-GEPA** ([2612.41428](https://arxiv.org/abs/2612.41428)) -- Pareto search over accuracy and cost; the variant with a diversity-aware archive stays within 0.03 accuracy of single-objective GEPA at 2.3x to 9.2x lower inference cost
-- **Batched GEPA** ([2610.36774](https://arxiv.org/abs/2610.36774)) -- proposes several candidates per step; most runs finish in half the wall-clock time or less, most settings match or beat single mutation on held-out tests, and the best settings score higher on both tasks
+- **MO-GEPA** ([2612.41428](https://arxiv.org/abs/2612.41428), MultiRobust Workshop at AAAI 2027) -- Pareto search over accuracy and cost; the variant with a diversity-aware archive stays within 0.03 accuracy of single-objective GEPA at 2.3x to 9.2x lower inference cost
+- **Batched GEPA** ([2610.36774](https://arxiv.org/abs/2610.36774), NeurIPS 2026 Workshop on Resource-Aware Agentic AI) -- proposes several candidates per step; most runs finish in half the wall-clock time or less, most settings match or beat single mutation on held-out tests, and the best settings score higher on both tasks
 
 GEPA-Optimized prompting has also been applied to OpenACC code generation (2601.08884) and clinical risk-of-bias assessment (2512.01452).
 

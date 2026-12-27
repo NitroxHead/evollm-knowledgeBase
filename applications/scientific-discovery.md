@@ -28,7 +28,7 @@ Papers where LLM+evolution methods contributed to materials science, chemistry, 
 | Performance | Higher hit-rates and stronger Pareto fronts than generative and LLM-only baselines |
 | Validity | Chemically plausible, thermodynamically stable, property-aligned |
 
-**Paper:** "Accelerating Materials Design via LLM-Guided Evolutionary Search," arXiv:2510.22503, 2025.
+**Paper:** "Accelerating Materials Design via LLM-Guided Evolutionary Search," arXiv:2510.22503, ICLR 2026.
 
 **Method:** LLEMA (LLM-guided Evolution for Materials design)
 
@@ -169,7 +169,7 @@ Papers where LLM+evolution methods contributed to materials science, chemistry, 
 
 **Result:** GAE (Graph-Augmented Evolution) consistently matches or outperforms static LLM-driven baselines and achieves **state-of-the-art out-of-distribution** performance on nonlinear-oscillator symbolic regression.
 
-**Paper:** Chen, Cheng, "GAE: Graph-Augmented Evolution for Scientific Discovery via Reinforcement Optimization," arXiv:[2607.10127](https://arxiv.org/abs/2607.10127), 2026.
+**Paper:** Chen, Cheng, "GAE: Graph-Augmented Evolution for Scientific Discovery via Reinforcement Optimization," arXiv:[2607.10127](https://arxiv.org/abs/2607.10127), AI for Science Workshop at ICML 2026.
 
 ---
 
@@ -256,7 +256,7 @@ The paper reports no single gain figure for two further tasks. The Hermitian dec
 
 **Caveat:** One search run per framework and task, so variance between runs was not measured. The paper also introduces QCompileBench, with 3,168 instances.
 
-**Paper:** Hu, Upadhyay, Farooq, Siddique, "LabEvolve: Evidence-Driven Program Evolution for Quantum Circuit Compilation," arXiv:[2612.12168](https://arxiv.org/abs/2612.12168), 2026.
+**Paper:** Hu, Upadhyay, Farooq, Siddique, "LabEvolve: Evidence-Driven Program Evolution for Quantum Circuit Compilation," arXiv:[2612.12168](https://arxiv.org/abs/2612.12168), AI2ASE Workshop at AAAI 2027.
 
 ---
 

@@ -19,7 +19,7 @@ Papers where LLM+evolution methods designed, optimized, or repaired financial st
 
 **Significance:** Reframes quantitative strategy optimization from costly manual trial-and-error into an automated, verifiable iterative loop. The verifier-guided selection stage is the key defense against the failure modes (hallucinated edits, drift, backtest overfitting) that make naive LLM rewriting unreliable in finance.
 
-**Paper:** Mao, Li, Li, Duan, Yuan, Liu, Luo, Tang, Chu, Tang, "EVOQUANT: Self-Evolving Verifier-Guided Strategy Optimization for Robust Quantitative Trading," arXiv:[2607.12455](https://arxiv.org/abs/2607.12455), 2026.
+**Paper:** Mao, Li, Li, Duan, Yuan, Liu, Luo, Tang, Chu, Tang, "EVOQUANT: Self-Evolving Verifier-Guided Strategy Optimization for Robust Quantitative Trading," arXiv:[2607.12455](https://arxiv.org/abs/2607.12455), FinNLP Workshop at EMNLP 2026.
 
 **Method:** LLM code/strategy evolution + multi-stage verification + experience distillation. Related in spirit to verifier-guided evolutionary coding agents such as [OpenEvolve](../projects/openevolve.md) and to reflective/experience-accumulating designs like [ReEvo](../projects/reevo.md).
 

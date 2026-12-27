@@ -27,7 +27,7 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 ```
 .
 ├── README.md
-├── projects/                 # Methods & tools (27 profiles)
+├── projects/                 # Methods & tools (29 profiles)
 │   ├── alphaevolve.md        #   Google DeepMind
 │   ├── funsearch.md          #   Google DeepMind
 │   ├── elm.md                #   OpenAI (foundational)
@@ -54,7 +54,9 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 │   ├── famou.md              #   Baidu (adversarial-game strategy evolution)
 │   ├── agentdiscover.md      #   Texas A&M (agent-led search)
 │   ├── organon.md            #   Huawei (self-revising search)
-│   └── agenticevolve.md      #   UCAS (agents that run experiments)
+│   ├── agenticevolve.md      #   UCAS (agents that run experiments)
+│   ├── swarmevolve.md        #   Brown University (latent agent swarms)
+│   └── specevo.md            #   NUS / HUST Hanoi (small and frontier model roles)
 │
 ├── applications/             # Applied results by domain
 │   ├── mathematics.md        #   Cap sets, matrix mult, kissing number, packing...
@@ -119,14 +121,14 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
 | Shanghai AI Lab | [MLEvolve](projects/mlevolve.md) |
 | Baidu | [FAMOU](projects/famou.md) |
 | Huawei | [Organon](projects/organon.md) |
-| Academia | [ReEvo](projects/reevo.md), [EvoPrompt](projects/evoprompt.md), [EoH](projects/eoh.md), [LLMatic](projects/llmatic.md), [LLaMEA](projects/llamea.md), [EvoPrompting](projects/evoprompting.md), [AgentDiscover](projects/agentdiscover.md), [AgenticEvolve](projects/agenticevolve.md) |
+| Academia | [ReEvo](projects/reevo.md), [EvoPrompt](projects/evoprompt.md), [EoH](projects/eoh.md), [LLMatic](projects/llmatic.md), [LLaMEA](projects/llamea.md), [EvoPrompting](projects/evoprompting.md), [AgentDiscover](projects/agentdiscover.md), [AgenticEvolve](projects/agenticevolve.md), [SwarmEvolve](projects/swarmevolve.md), [SpecEvo](projects/specevo.md) |
 | Community / Independent | [OpenEvolve](projects/openevolve.md), [LEVI](projects/levi.md) |
 
 #### By What Is Being Evolved
 
 | Category | Projects |
 |---|---|
-| Programs / Algorithms | [AlphaEvolve](projects/alphaevolve.md), [FunSearch](projects/funsearch.md), [ShinkaEvolve](projects/shinkaevolve.md), [ELM](projects/elm.md), [LLaMEA](projects/llamea.md), [EoH](projects/eoh.md), [CodeEvolve](projects/code-evolve.md), [LEVI](projects/levi.md), [MLEvolve](projects/mlevolve.md), [FAMOU](projects/famou.md), [AgentDiscover](projects/agentdiscover.md), [AgenticEvolve](projects/agenticevolve.md) |
+| Programs / Algorithms | [AlphaEvolve](projects/alphaevolve.md), [FunSearch](projects/funsearch.md), [ShinkaEvolve](projects/shinkaevolve.md), [ELM](projects/elm.md), [LLaMEA](projects/llamea.md), [EoH](projects/eoh.md), [CodeEvolve](projects/code-evolve.md), [LEVI](projects/levi.md), [MLEvolve](projects/mlevolve.md), [FAMOU](projects/famou.md), [AgentDiscover](projects/agentdiscover.md), [AgenticEvolve](projects/agenticevolve.md), [SwarmEvolve](projects/swarmevolve.md), [SpecEvo](projects/specevo.md) |
 | Heuristics for Optimization | [ReEvo](projects/reevo.md), [EoH](projects/eoh.md) |
 | Text Prompts | [EvoPrompt](projects/evoprompt.md), [Promptbreeder](projects/promptbreeder.md), [OPRO](projects/opro.md), [GEPA](projects/gepa.md) |
 | Neural Architectures | [EvoPrompting](projects/evoprompting.md), [LLMatic](projects/llmatic.md) |
@@ -218,7 +220,7 @@ LLM-based evolution replaces traditional genetic operators (random mutation, syn
   │   ── FAMOU (Baidu) ─── Co-evolution wins AAMAS 2026 adversarial-game competition
   │   ── LLaMEA-MOBO / QDEvo / GAE / MeEvo / RAISE / SeaEvo ─── Algorithm-design and heuristic-QD advances
   │   ── "Dictionaries, Not Darwin" ─── Critical audit: evolution ≈ fresh sampling in equation discovery
-  │   ── Darwin Family / EvoPref / Evolution Fine-Tuning ─── Evolution turns on the LLM itself (merging, alignment, mid-training)
+  │   ── EvoPref / Evolution Fine-Tuning ─── Evolution turns on the LLM itself (alignment, mid-training)
   │   ── AlgoEvolve / MadEvolve ─── Evolved trading programs; new EDA results (Kernel Foundry, MappingEvolve)
   │   ── LLM-Guided Evolution (medical) / SCE (quantum LDPC codes) ─── New healthcare and quantum-EC domains
   │   ── Budget-matched studies ─── Greedy refinement rivals evolutionary systems at equal cost

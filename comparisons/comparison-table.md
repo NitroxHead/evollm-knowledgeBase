@@ -22,15 +22,17 @@
 | [Darwin Godel Machine](../projects/darwin-godel-machine.md) | Sakana AI | 2025 | Agent source code | MAP-Elites | Foundation models | Yes | arXiv |
 | [OpenEvolve](../projects/openevolve.md) | Community | 2025 | Code (AlphaEvolve clone) | MAP-Elites + Islands | Any (OpenAI API) | Yes | -- |
 | [OpenELM](../projects/openelm.md) | CarperAI | 2023 | Code/prompts (library) | MAP-Elites | Any (LangChain) | Yes | Workshop |
-| [GEPA](../projects/gepa.md) | UC Berkeley/Stanford | 2025 | Prompts | Genetic-Pareto + reflection | Any | Yes (DSPy) | arXiv |
+| [GEPA](../projects/gepa.md) | UC Berkeley/Stanford | 2025 | Prompts | Genetic-Pareto + reflection | Any | Yes (DSPy) | ICLR 2026 (Oral) |
 | [EvoX](../projects/evox.md) | UC Berkeley | 2026 | Solutions + search strategy (meta) | Co-evolution | Any | -- | arXiv |
 | [LEVI](../projects/levi.md) | Independent | 2026 | Code / prompts | Diversity-first + mutation routing | Mix of small + large | Yes | arXiv |
 | [CodeEvolve (Salesforce)](../projects/code-evolve.md) | Salesforce | 2026 | Java / Apex code | OpenEvolve + MCTS | Any | -- | arXiv |
 | [MLEvolve](../projects/mlevolve.md) | Shanghai AI Lab | 2026 | ML pipelines + algorithms (code) | Progressive MCGS (graph search) | Gemini | Yes | arXiv |
-| [FAMOU](../projects/famou.md) | Baidu | 2026 | Game strategies (code) | Co-evolution (adversarial) | Any | Yes | arXiv |
+| [FAMOU](../projects/famou.md) | Baidu | 2026 | Game strategies (code) | Co-evolution (adversarial) | Any | Yes | AAAI 2027 |
 | [AgentDiscover](../projects/agentdiscover.md) | Texas A&M | 2026 | Programs (code) | Agent-led, graph database | Claude Opus 5 / GPT-6 Sol | Yes | arXiv |
 | [Organon](../projects/organon.md) | Huawei | 2026 | Programs + its own search procedure | Self-revising evolutionary agent | DeepSeek-V4.1-Flash | Yes | arXiv |
 | [AgenticEvolve](../projects/agenticevolve.md) | UCAS | 2026 | Programs (code) | MAP-Elites + Islands, persistent agents | DeepSeek / GLM / Qwen | Yes | arXiv |
+| [SwarmEvolve](../projects/swarmevolve.md) | Brown U | 2026 | Programs (code) | Archive + latent agent swarms | Qwen3 (8B to 32B) | Yes | arXiv |
+| [SpecEvo](../projects/specevo.md) | NUS / HUST Hanoi | 2026 | Programs (code) | MAP-Elites style, role-split models | GPT-5 or Kimi-K2 + small Qwen | Yes | arXiv |
 
 ## By Scale of Impact
 
@@ -70,7 +72,7 @@
 ## By Openness
 
 ### Fully Open Source
-ELM/OpenELM, FunSearch, EvoPrompt, OPRO, ReEvo, EoH, LLaMEA, Eureka, ShinkaEvolve, Darwin Godel Machine, AI Scientist, OpenEvolve, GEPA, LEVI, AgentDiscover, Organon, AgenticEvolve
+ELM/OpenELM, FunSearch, EvoPrompt, OPRO, ReEvo, EoH, LLaMEA, Eureka, ShinkaEvolve, Darwin Godel Machine, AI Scientist, OpenEvolve, GEPA, LEVI, AgentDiscover, Organon, AgenticEvolve, SwarmEvolve, SpecEvo
 
 ### Partially Open (Results/Problems Only)
 AlphaEvolve

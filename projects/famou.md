@@ -3,7 +3,7 @@
 **Organization:** Baidu (and collaborators)
 **Year:** 2026
 **Status:** Open-sourced ([FAMOU-CoEvo](https://github.com/1xiangliu1/FAMOU-CoEvo))
-**Venue:** arXiv
+**Venue:** AAAI 2027
 
 ## Overview
 

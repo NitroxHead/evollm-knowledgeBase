@@ -122,7 +122,7 @@ Two systems that give the agent control over the search report results on past A
 
 **Result:** CodeEvolve surpassed AlphaEvolve on **5 of 6 benchmarks** using open-weight models at a fraction of the compute cost.
 
-**Paper:** Assumpcao et al., "CodeEvolve: an open source evolutionary coding agent," arXiv:2510.14150, 2025.
+**Paper:** Assumpcao et al., "CodeEvolve: an open source evolutionary coding agent," arXiv:2510.14150, Findings of EMNLP 2026.
 
 ---
 
@@ -141,7 +141,7 @@ Two systems that give the agent control over the search report results on past A
 FAMOU adds evaluator co-evolution, hierarchical deep evaluation, and weakness pressure to the OpenEvolve/ShinkaEvolve code-evolution paradigm, outperforming both as baselines.
 
 **Method:** [FAMOU](../projects/famou.md)
-**Paper:** Li et al., "Beyond Static Evaluation: Co-Evolutionary Mechanisms for LLM-Driven Strategy Evolution in Adversarial Games," arXiv:[2606.10389](https://arxiv.org/abs/2606.10389), 2026.
+**Paper:** Li et al., "Beyond Static Evaluation: Co-Evolutionary Mechanisms for LLM-Driven Strategy Evolution in Adversarial Games," arXiv:[2606.10389](https://arxiv.org/abs/2606.10389), AAAI 2027.
 
 ---
 

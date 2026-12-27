@@ -18,7 +18,7 @@ Papers where LLM+evolution methods designed recommendation models or bidding pol
 
 **Status:** The authors, who are from Alibaba's Taobao & Tmall Group and collaborating institutions, report that the policy was deployed to 100% of production traffic after the test.
 
-**Paper:** Zuo, Zhao, Wu, et al., "ADAGE: Automated Discovery of Auto-Bidding via Blueprint Graph Evolution with a Wiki Knowledge Base," arXiv:[2612.10949](https://arxiv.org/abs/2612.10949), 2026.
+**Paper:** Zuo, Zhao, Wu, et al., "ADAGE: Automated Discovery of Auto-Bidding via Blueprint Graph Evolution with a Wiki Knowledge Base," arXiv:[2612.10949](https://arxiv.org/abs/2612.10949), KDD 2027.
 
 ---
 

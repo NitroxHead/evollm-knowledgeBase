@@ -76,4 +76,5 @@ arXiv: [2605.09764](https://arxiv.org/abs/2605.09764) (May 2026)
 - [ShinkaEvolve](shinkaevolve.md) -- Concurrent sample-efficient framework (LEVI benchmarks against)
 - [GEPA](gepa.md) -- Prompt-optimization baseline (LEVI matches at lower cost)
 - [EvoX](evox.md) -- Concurrent meta-evolution approach with overlapping goals
+- [SpecEvo](specevo.md) -- Later small-plus-frontier framework that uses LEVI as a baseline and reports better results on most tasks at similar API cost
 - [AlphaEvolve](alphaevolve.md) -- Frontier-LLM baseline LEVI argues against

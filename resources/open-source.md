@@ -3,7 +3,7 @@
 ## Full Frameworks
 
 ### OpenEvolve (AlphaEvolve Reimplementation)
-- **Repo:** [codelion/openevolve](https://github.com/codelion/openevolve)
+- **Repo:** [algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve)
 - **Install:** `pip install openevolve`
 - **License:** Open source
 - **LLM Support:** Any OpenAI-compatible API (Gemini, GPT, local models)
@@ -38,6 +38,15 @@
 - **Repo:** [pengzy-cosmo/AgenticEvolve](https://github.com/pengzy-cosmo/AgenticEvolve)
 - **License:** MIT
 - **Description:** MAP-Elites and islands, with persistent agents that run experiments between evaluations
+
+### SwarmEvolve (Latent Agent Swarms)
+- **Repo:** [Qile-J/SwarmEvolve](https://github.com/Qile-J/SwarmEvolve)
+- **LLM Support:** Open-weight models with standard attention, run locally (tested with Qwen3)
+- **Description:** Agents reason in latent space and share KV caches, so one GPU evaluates more programs per hour
+
+### SpecEvo (Small and Frontier Model Roles)
+- **Repo:** [langkhachhoha/SpecEvo](https://github.com/langkhachhoha/SpecEvo)
+- **Description:** Small models generate candidates and guidance; a frontier model intervenes at sparse checkpoints
 
 ### OpenELM
 - **Repo:** [CarperAI/OpenELM](https://github.com/CarperAI/OpenELM)
@@ -114,7 +123,7 @@
 ## Benchmarks
 
 ### CreativeBench (Machine Creativity for Code)
-- **Paper:** arXiv:[2603.11863](https://arxiv.org/abs/2603.11863)
+- **Paper:** arXiv:[2603.11863](https://arxiv.org/abs/2603.11863), ACL 2026
 - **Description:** Two subsets (Combo + Explore) targeting combinatorial vs exploratory creativity; uses executable code to distinguish creativity from hallucination via quality × novelty metric
 
 ### Metal-Sci (Apple Silicon Kernel Search)

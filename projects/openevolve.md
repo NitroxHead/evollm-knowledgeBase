@@ -26,9 +26,9 @@ pip install openevolve
 
 ## Repository
 
-[codelion/openevolve](https://github.com/codelion/openevolve) (primary)
+[algorithmicsuperintelligence/openevolve](https://github.com/algorithmicsuperintelligence/openevolve) (primary, formerly `codelion/openevolve`)
 
-Also: `algorithmicsuperintelligence/openevolve`, `jamesahou/openevolve`
+Also: `jamesahou/openevolve`
 
 ## Resources
 
