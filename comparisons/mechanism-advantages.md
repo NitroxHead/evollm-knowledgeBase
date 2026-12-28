@@ -126,6 +126,18 @@ Heuristics are represented as (thought, code) pairs. The "thought" is a natural-
 - **Why it works:** The paper demonstrates that thoughts let the LLM identify shared conceptual principles across parent heuristics and reason at an abstract level. Code provides precise operational details. Together, prompts that include both enable targeted exploration while maintaining implementation fidelity.
 - EoH also uses five distinct evolutionary strategies (E1: diverge, E2: shared-idea exploration, M1: refine, M2: parameter-tune, M3: simplify). The operator ablation showed removing the modification strategies (M1-M3) degraded performance on most instances.
 
+### Idea-Level Factors (Learning Which Design Choices Matter)
+
+**Used by:** ExpEvolve
+
+An LLM compares archived programs whose score differences are not yet explained and proposes high-level properties that separate them, such as a type of initialization. Accepted properties become add, remove, or set instructions, and a bandit chooses among them. A share of each generation (40% or 60%) stays reserved for unguided sampling. When the search stalls, the model is told to avoid properties shared by the top programs.
+
+**Evidence:**
+- **ExpEvolve** (Chen et al., [2610.29303](https://arxiv.org/abs/2610.29303)): 11 mathematical tasks, 200 evaluated programs, DeepSeek-V4-Flash, 3 seeds. The main baseline is SCS, which builds each prompt from randomly sampled archive programs and is also the backbone of ExpEvolve. ExpEvolve has the better mean in 19 of 22 task and batch-size settings and ties in three. It has a better mean than ShinkaEvolve on all 11 tasks.
+- On six MLS-Bench machine learning tasks, adding it to the OpenRSI agent raises the mean final score on all six (50 further evaluations, 3 seeds).
+- A text summary of recent programs, as used by ShinkaEvolve, helps SCS early in the run and then slows down, while ExpEvolve keeps improving.
+- **Limits:** LLM calls for finding and labeling factors are not counted in the budget. ShinkaEvolve was limited to 8 CPUs per evaluation on four tasks, while the other methods had no limit. The authors describe the tasks as small-scale and relatively simple.
+
 ### Meta-Prompt Evolution (Co-Evolving the Prompts Themselves)
 
 **Used by:** AlphaEvolve (automatic prompt optimization), Promptbreeder (self-referential meta-evolution)
@@ -295,4 +307,5 @@ ReEvo and EoH were compared on five COPs (TSP, CVRP, OP, MKP, BPP) with black-bo
 - LLaMEA, arXiv: [2405.20132](https://arxiv.org/abs/2405.20132), IEEE TEVC 2024
 - Jiang, Karniadakis, "SwarmEvolve: Latent Agent Swarms for Evolutionary Discovery and Optimization," arXiv: [2611.08483](https://arxiv.org/abs/2611.08483) (2026)
 - Hieu, Zhu, Long, Kan, "SpecEvo: Speculative Evolution with Large Language Models for Cost-Efficient Scientific Discovery," arXiv: [2610.28706](https://arxiv.org/abs/2610.28706) (2026)
+- Chen, Liu, Zou, Chen, Liu, Han, Zhang, "ExpEvolve: Structuring and Reusing Experience for Open-Ended Discovery," arXiv: [2610.29303](https://arxiv.org/abs/2610.29303) (2026)
 - Davis, "Some Comments on AlphaEvolve," [NYU CS](https://cs.nyu.edu/~davise/papers/FunSearch.pdf)

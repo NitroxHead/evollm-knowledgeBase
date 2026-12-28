@@ -89,6 +89,31 @@ AlphaEvolve discovered a complex 19-variable gadget that established the new bou
 
 ---
 
+## General Game-Playing Search (Bifv-Mcts)
+
+**Problem:** Find one tree search algorithm that plays many different games from their rules, without tuning for each game.
+
+**Approach:** The search algorithm is split into a game-independent mechanism (selection, backup, root and final move choice) and game-specific heuristics (priors, value estimates, sampling of hidden states). [AlphaEvolve](../projects/alphaevolve.md) with Gemini 3.5 Flash evolves both in C++ on 50 OpenSpiel games. Each mechanism is scored against a fixed PUCT reference that uses the same heuristics.
+
+Mean over five evolution runs, against 15 tuned Monte Carlo tree search baselines at 50 ms per move. Ratings are Soft Condorcet Optimization scores, which fall in a narrow band by construction.
+
+| Games | Evolved | Best baseline | Games where evolved ranks above PUCT |
+|---|---|---|---|
+| Training (50) | **509.34** | 506.79 (RPO) | 65.2% |
+| Held-out OpenSpiel (19) | **509.36** | 506.58 (RPO) | 62.2% |
+| Procedurally synthesized (360) | **508.99** | 506.94 (SA-MCTS-4P) | 70.4% |
+| With frozen PPO networks (17) | 508.91 | 508.05 (PUCT) | 52.9% (statistical parity) |
+
+Bifv-Mcts, the most consistent of the five evolved mechanisms, ranks first in all four groups. It also does so at a fixed budget of 1,000 simulations, where some of the other runs rank lower.
+
+**Cost:** About 6,400 candidate programs and an estimated $5,400 to $5,500 in LLM calls per run.
+
+**Caveat:** Specialized engines win nearly every game at medium and full strength. The authors conclude that the search improves whatever evaluation knowledge is available and cannot replace missing knowledge.
+
+**Paper:** Li, Schultz, Lanctot, Hennes, "Modular Discovery of General Game-Playing Algorithms with Large Language Models," arXiv:[2609.33115](https://arxiv.org/abs/2609.33115), 2026.
+
+---
+
 ## Lexical Retrieval Algorithm Discovery (RankEvolve)
 
 **Problem:** Improve first-stage lexical retrieval algorithms (BM25, query likelihood with Dirichlet smoothing) -- previously progressed only via parameter tuning and human intuition.
@@ -189,5 +214,6 @@ AlphaEvolve modified compiler-generated IR code to achieve these speedups.
 | Gemini training | AlphaEvolve | 23% kernel speedup, 1% total training reduction |
 | TPU design | AlphaEvolve | Optimized circuits in production hardware |
 | MARL (CFR/PSRO) | AlphaEvolve | 4 new algorithms competitive with SOTA, 2 distilled minimal solvers |
+| General game playing | AlphaEvolve | Mean over five runs rated above 15 tuned MCTS baselines on held-out and synthesized games; parity with PUCT on neural networks |
 | Lexical IR | RankEvolve | New ranking algorithms outperforming BM25 on BEIR/BRIGHT |
 | Symbolic AI planning | MAP-Elites + LLM (C++) | First domain-independent heuristics beating hand-engineered SOTA |

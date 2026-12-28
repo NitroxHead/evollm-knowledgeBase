@@ -23,6 +23,7 @@
 - Sample-efficient search (ShinkaEvolve achieves results in ~150 evals)
 - Asynchronous evaluation pipelines (AlphaEvolve)
 - Proxy metrics and fast approximations
+- Modeling measurement noise and choosing between measuring a program again and generating a new one ([Marlin](../applications/systems-infrastructure.md#noise-aware-search-for-systems-code-marlin))
 
 **Open question:** Can we develop reliable, general-purpose LLM-based fitness surrogates that are accurate enough for evolution?
 
@@ -124,3 +125,8 @@
 - AlphaEvolve + AlphaProof for mathematically verified discoveries
 - Evolved solutions with correctness guarantees
 - Combining evolutionary creativity with formal rigor
+
+**Related result without an evolutionary search:** Lehre, "Agentic Algorithm Design: LLMs that Propose, Formalise, and Prove Runtime Bounds for Evolutionary Algorithms in Lean," arXiv:[2610.35595](https://arxiv.org/abs/2610.35595), 2026. An LLM designs a black-box optimization algorithm and proves a bound on its expected runtime, which Lean checks. Algorithms are never compared empirically, and most runs make a single pass.
+- 12 of 15 runs with frontier models finish with a checked bound. In 9 of them the bound is polynomial without relying on offline computation, which the black-box model does not charge.
+- On CycleUncover, a problem designed for the study, the bound is O(n^2), while the classical (1+1) EA needs exponential time.
+- The author notes that the bounds are not yet state of the art and that the search space is restricted to bitstrings. The open-weight models tested did not complete the pipeline.
