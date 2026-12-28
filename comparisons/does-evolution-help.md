@@ -36,6 +36,7 @@ Methods that put archived programs in every prompt pay more per proposal. Oved e
 | Tang et al., [2612.15939](https://arxiv.org/abs/2612.15939) | PolicySmith cache policies and the ADRS GPU placement program | A harness bug fed a zero to 2,240 of 2,445 runnable cache programs. The placement program exceeds GPU memory in 123 of 200 feasible new cases; the evaluator defines a memory check but never calls it |
 | Huang, [2612.35195](https://arxiv.org/abs/2612.35195) | Single-cell denoising benchmark used as a search reward | The metric's optimum is the truth shrunk toward zero. Several systems' reported gains are mostly this shrinkage and reverse under a proper score |
 | Li, [2607.04108](https://arxiv.org/abs/2607.04108) | LLM evolution for equation discovery ([details](../applications/scientific-discovery.md#critical-finding-does-llm-evolution-actually-compound-ptb-search)) | Parent-conditioned evolution is statistically indistinguishable from fresh sampling at a matched call budget |
+| Freischuetz et al. (Marlin), [2612.20049](https://arxiv.org/abs/2612.20049) | 20 distributed searches on the sched_ext CPU scheduler, final programs rerun on 100 identically configured VMs ([details](../applications/systems-infrastructure.md#noise-aware-search-for-systems-code-marlin)) | Every program is slower than the search measured. The mean speedup falls from 1.40x to 1.10x for MAP-Elites and from 1.38x to 1.06x for greedy search. Six programs are slower than the original and one stalls the scheduler |
 | Würker, [2612.25399](https://arxiv.org/abs/2612.25399) | Nine configurations of an LLM alpha-factor system | Grounding ideas in the literature carries the performance, at about one eighth of the full system's cost. The evolutionary loop does not |
 
 ---
@@ -65,6 +66,7 @@ For running or reading an LLM+evolution experiment:
 5. Inspect the best programs for scorer exploits, and confirm that constraint checks are actually called.
 6. Check that the score is optimized by the true answer before using it as a reward.
 7. Test on instances from outside the search distribution.
+8. If scores are measured on real hardware, rerun the final programs several times and on other machines.
 
 ---
 

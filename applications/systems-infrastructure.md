@@ -239,6 +239,50 @@ AlphaEvolve modified compiler-generated IR code.
 
 ---
 
+## Learning Rate Schedules for Chip Placement (PCPO)
+
+**Problem:** Small models that evolve programs only through their prompts can stall in domains that need specialized knowledge, such as global placement.
+
+**Approach:** Population-Curated Policy Optimization (PCPO) trains the model on algorithms it generated itself. An archive removes near-duplicates and ranks programs by fitness and structural diversity. The best ones are reused in periodic off-policy updates, alongside on-policy reinforcement learning (GRPO) on fresh samples. The base model is Qwen3-8B, and the evolved program is the learning rate schedule of the DREAMPlace placer.
+
+| Comparison | Result |
+|---|---|
+| Average rank over 16 chips, best of 16 samples per chip | PCPO **1.00**, GRPO 2.38, untrained Qwen3-8B 3.69, OpenEvolve 3.78, ShinkaEvolve 4.16 |
+| Average rank on 4 chips, 64 rollouts for every method including training | PCPO **1.00**, GRPO 2.50, OpenEvolve and ThetaEvolve 4.25, ShinkaEvolve 4.63 |
+| Wirelength vs DREAMPlace with human-set parameters, 16 chips | 1.54% better on average (GPT-5.5: 1.64%) |
+| Tokens for 16 samples after training | 27k, against 110k to 114k for OpenEvolve and ShinkaEvolve |
+| Four KernelBench kernels, 64 rollouts per case | Average speedup of 8.27x over PyTorch Eager; average rank 1.50, against 3.38 for GPT-5.5 |
+
+**Caveat:** In the 16-chip comparison PCPO and GRPO were first trained on 4 of the 16 chips, while OpenEvolve and ShinkaEvolve used the untrained model. GPT-5.5 is slightly better than PCPO on the 12 chips not used for training. The kernel results cover four cases.
+
+**Paper:** Lu, Xue, Xu, Yuan, Qian, "Self-Evolving Algorithm-Design Agents: Escaping In-Context Evolutionary Stagnation via Population-Curated Policy Optimization," arXiv:[2609.38757](https://arxiv.org/abs/2609.38757), 2026.
+
+**Method:** PCPO, compared with [OpenEvolve](../projects/openevolve.md) and [ShinkaEvolve](../projects/shinkaevolve.md). [Evolution Fine-Tuning](neural-architecture-search.md#learning-to-evolve-across-tasks-evolution-fine-tuning) also moves search experience into the model weights.
+
+---
+
+## Noise-Aware Search for Systems Code (Marlin)
+
+**Problem:** Benchmark scores of systems code vary between runs, workloads, and nominally identical machines. A single lucky measurement can steer the search toward a program that is no faster.
+
+**Approach:** Marlin replaces the search strategy of an existing framework. A hierarchical Bayesian model separates the effect of a program from the effects of the machine, the workload, and run-to-run noise. At each step the search either measures an existing program again or generates a new one, depending on which has the higher expected value per unit cost.
+
+| Comparison | Result |
+|---|---|
+| Speedup gain vs the best distributed baseline, GPT-6 Luna, equal budget, 10 searches per method | **38%** larger on NGINX, **137%** on FAISS IVF-PQ, **94%** on FAISS HNSW, **53%** on the sched_ext scheduler; tie on DuckDB |
+| Added to ShinkaEvolve | Gain 3.64x as large on IVF-PQ, 1.98x on HNSW, 1.66x on sched_ext; tie on DuckDB, slightly behind on NGINX |
+| 61 additional open-source systems, one search each | Average speedup of **1.21x** when rerun on 10 Azure VM types; the 90% interval lies above 1 for 41 systems |
+
+Final programs from the main comparison were rerun on 100 machines.
+
+**Caveat:** Marlin helps most where measurements are noisy. On DuckDB, the least noisy system, search on a single machine does better, though single-machine searches take 3.9x as long on average as distributed ones. The comparison with GPT-5.5 has one search per method and system. For the additional open-source systems, the authors plan further correctness checks and validation before submitting optimizations upstream.
+
+**Paper:** Freischuetz, Emani, Venkataraman, "Marlin: Adaptive Sampling for Systems Optimization," arXiv:[2612.20049](https://arxiv.org/abs/2612.20049), 2026.
+
+**Method:** Marlin, implemented inside Darwin (an enterprise code evolution framework) and [ShinkaEvolve](../projects/shinkaevolve.md). The case study that motivated it is summarized in [Does the Evolutionary Loop Earn Its Cost?](../comparisons/does-evolution-help.md#audits-of-evolved-programs-and-evaluators).
+
+---
+
 ## LLM Serving Throughput (Assay)
 
 **Problem:** A GPU kernel that is faster in a benchmark is not always faster inside a serving engine. The author saw kernels that were 1.10x faster in isolation cut end-to-end throughput by 55%.
@@ -307,6 +351,8 @@ AlphaEvolve modified compiler-generated IR code.
 | Approximate multipliers | Prompt-circuit co-evolution | Better error-area trade-offs vs EvoApproxLib | Research |
 | Hypergraph partitioning | EvoPart (OpenEvolve) | 5.5% lower cut than KaHyPar in 70% of its time | Research |
 | Physical design flow | GoalEvolve | 30.67% better post-route TNS vs default OpenROAD | Research |
+| Placement learning rate schedules | PCPO | Best average rank on 16 chips with an 8B model, after training on 4 of them | Research |
+| Noisy systems benchmarks | Marlin | 38% to 137% larger gains than distributed baselines on 4 of 5 systems, tie on the fifth | Research |
 | LLM serving | Assay | 1.92x vLLM throughput, mostly from user-entered changes | Research |
 | Wireless receivers | AI Telco Engineer | 3.6x lower equalizer latency | Research |
 | Traffic signals | EvoSignal | 16.8% to 49.2% less waiting time | Simulation |
